@@ -2,7 +2,6 @@
     border: solid 1px black;
     display: grid;
     grid-template-columns: repeat(7, auto);
-    width: 60%;
 }
 
 .grid-item {

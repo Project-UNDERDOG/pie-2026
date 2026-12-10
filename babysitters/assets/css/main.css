@@ -3511,3 +3511,12 @@ input, select, textarea {
 			}
 
 	}
+
+	nav {
+		background-color: rgb(255,179,249);
+		display: flex;
+		flex-direction: row;
+		justify-content: space-around;
+		align-items: center;
+		height: 70px;
+	}
