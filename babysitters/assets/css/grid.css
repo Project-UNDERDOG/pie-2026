@@ -1,7 +1,6 @@
 .grid {
     border: solid 1px black;
     display: grid;
-    grid-template-columns: repeat(7, auto);
 }
 
 .grid-item {

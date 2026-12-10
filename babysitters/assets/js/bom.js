@@ -1,4 +1,5 @@
 const grid = document.querySelector(".grid");
+grid.style.gridTemplateColumns = "repeat(7, auto)";
 loadBOM(grid);
 
 async function loadBOM(grid) {

@@ -3519,4 +3519,6 @@ input, select, textarea {
 		justify-content: space-around;
 		align-items: center;
 		height: 70px;
+		color: black;
+		font-weight: bold;
 	}
