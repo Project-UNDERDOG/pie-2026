@@ -4,7 +4,7 @@ loadBOM(grid);
 
 async function loadBOM(grid) {
     // load csv
-    const response = await fetch("https://raw.githubusercontent.com/olincollege/Toddler-Bot-PIE/refs/heads/main/website/data/budget.csv",
+    const response = await fetch("https://raw.githubusercontent.com/olincollege/Toddler-Bot-PIE/refs/heads/main/data/budget.csv",
         {
             method: "GET",
             mode: "cors"
