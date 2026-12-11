@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous wRestling Machine Project Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>        
+</head>
+<body>
+
+  <header>
+    <h1>Principles of Integrated Engineering (PIE) Autonomous wRestling Machine Project Page</h1>
+    <nav>
+      <ul>
+        <li><a href="#homepage">Homepage</a></li>
+        <li><a href="#budget-breakdown">Budget Breakdown</a></li>
+        <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#electrical">Electrical</a></li>
+        <li><a href="#mechanical">Mechanical</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+
+<section id="homepage">
+    <h2>Homepage (High-Level Overview)</h2>
+    <h3>Project Title</h3>
+    <blockquote>Autonomous wRestling Machine</blockquote>
+    
+    <h3>Team Members</h3>
+    <ul>
+        <li>Asher Stuart</li>
+        <li>Mateo Infante Balladares</li>
+        <li>Max McCall</li>
+        <li>Rosalind Chang</li>
+        <li>Elijah Chau</li>
+        <li><strong>PIE Instructors</strong> - webpage design</li>
+        <li><strong>PIE CAs</strong> - webpage support</li>
+    </ul>
+
+    <h3>Project Summary</h3>
+    <p>Our goal is to make an arm wrestling robot that can oppose a human opponent in a match and responds to the force exerted by the user. </p>
+
+    <h3>Final Product Image</h3>
+    <div class="image-container">
+        <img src="media/pie-time.jpg" alt="Final Product Image">
+    </div>
+</section>
+
+<hr>
+
+<section id="budget-breakdown">
+    <h2>Budget Breakdown</h2>
+
+    <h3>Overview</h3>
+    <p>Summary of how the $250 budget was allocated.</p>
+
+    <h3>Table of Components</h3>
+    <table>
+    <thead>
+        <tr>
+        <th>Component Name</th>
+        <th>Unit Cost</th>
+        <th>Quantity</th>
+        <th>Description</th>
+        <th>part number</th>
+        <th>order link</th>
+        <th>datasheet link</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td><code>Arduino Uno R4 Wifi</code></td>
+        <td>$34.00 USD</td>
+        <td>1</td>
+        <td>embedded microcontroller system board</td>
+        <td>ABX00087</td>
+        <td><a href="https://store.arduino.cc/products/uno-r4-wifi">Arduino store</a></td>
+        <td><a href="https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>AndyMark 12V Motor</code></td>
+        <td>$58.00 USD</td>
+        <td>1</td>
+        <td>motor to rotate arm</td>
+        <td>PM25R-45F-1003</td>
+        <td><a href="https://andymark.com/products/2-5-in-cim-motor">Andymark store</a></td>
+        <td><a href="https://documents.andymark.com/2a6794f2143b8b21e9808d0dbe3391745db47f4a73b556e0808ea49cee3f6cbf/am-3972%2057%20SPORT%20SERIES%20LAYOUT%20REV2.PDF">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>BaneBots 500 Sport Gearbox</code></td>
+        <td>$118.00 USD</td>
+        <td>1</td>
+        <td>gearbox to increase torque output</td>
+        <td>am-4006_100</td>
+        <td><a href="https://andymark.com/products/sport-gearbox?variant=47721148874924">Andymark store</a></td>
+        <td><a href="https://documents.andymark.com/2a6794f2143b8b21e9808d0dbe3391745db47f4a73b556e0808ea49cee3f6cbf/am-3972%2057%20SPORT%20SERIES%20LAYOUT%20REV2.PDF">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>REV SPARK MAX Brushless and Brushed DC Motor Controller</code></td>
+        <td>$57.00 USD</td>
+        <td>1</td>
+        <td>motor controller</td>
+        <td>am-4261</td>
+        <td><a href="https://andymark.com/collections/frc-control-system/products/rev-spark-max-brushless-and-brushed-dc-motor-controller?variant=44493383827628">Andymark store</a></td>
+        <td><a href="https://docs.revrobotics.com/brushless/spark-max/specs">Rev Robotics Website</a></td>
+        </tr>
+        <tr>
+        <td><code>Anderson Connectors</code></td>
+        <td>$11.00 USD</td>
+        <td>4</td>
+        <td>connectors for esc, batteries, motor</td>
+        <td>ADS-50A-RED-C-4</td>
+        <td><a href="https://www.amazon.com/Malictele-Anderson-Connector-Battery-Disconnect/dp/B0CY84FT6B?th=1">Amazon</a></td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>Magnetic Encoder MT6701</code></td>
+        <td>$4.89 USD</td>
+        <td>1</td>
+        <td>magnetic encoder to sense arm angle</td>
+        <td>MT6701</td>
+        <td><a href="https://www.amazon.com/dp/B0D3F44HZL">Amazon</a></td>
+        <td><a href="https://www.magntek.com.cn/upload/pdf/202407/MT6701_Rev.1.8.pdf">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>100A Circuit Breaker</code></td>
+        <td>$19.00 USD</td>
+        <td>2</td>
+        <td>circuit breaker</td>
+        <td>BO-Circuit Breaker-100A-2PCS</td>
+        <td><a href="https://www.amazon.com/Bolipoeq-Trolling-Automotive-Disconnect-Waterproof/dp/B0DHCH7TNG?th=1">Amazon</a></td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>OVONIC 3s Lipo Battery</code></td>
+        <td>$35.99 USD</td>
+        <td>1</td>
+        <td>3s Lipo 7600 mAh 50C</td>
+        <td>n/a</td>
+        <td><a href="https://www.amazon.com/7600mAh-Battery-Connector-Airplane-Helicopter/dp/B07L6C47S5">Amazon</a></td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>Vishay Micro-Measurements &amp; SR-4 General Purpose Strain Gages</code></td>
+        <td>$12.00 USD</td>
+        <td>10</td>
+        <td>120 ohms, measures force applied to arm</td>
+        <td>EA-13-240LZ-120/E</td>
+        <td><a href="https://www.digikey.com/en/products/detail/micro-measurements-division-of-vishay-precision-group/CEA-13-240UZA-120-BF/17142005">Digikey (equivalent part)</a></td>
+        <td><a href="https://docs.micro-measurements.com/?id=13100">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>HX711 Weighing Sensor Dual-Channel 24 Bit Precision A/D Module Pressure Sensor</code></td>
+        <td>$6.79 USD</td>
+        <td>3</td>
+        <td>strain gauge amplifier</td>
+        <td>3-01-0464</td>
+        <td><a href="https://www.amazon.com/HiLetgo-Weighing-Dual-Channel-Precision-Pressure/dp/B00XRRNCOO?s=industrial">Amazon</a></td>
+        <td><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9003/HX711-Datasheet.pdf">PDF</a></td>
+        </tr>
+        <tr>
+        <td><code>80/20 T-slotted Aluminum Framing</code></td>
+        <td>~ $7.00 USD</td>
+        <td>31 inches</td>
+        <td>mounting motor and gearbox</td>
+        <td>~</td>
+        <td><a href="https://www.mcmaster.com/products/80%2F20-hardware/t-slotted-framing-rails-1~~/t-slotted-framing-and-fittings~rail-construction~hollow/">McMaster</a></td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>Corner Brackets</code></td>
+        <td>$18.00 USD</td>
+        <td>2</td>
+        <td>stabilizing gearbox mounting</td>
+        <td>5537T51</td>
+        <td><a href="https://www.mcmaster.com/5537T51">McMaster</a></td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>E-stop Button</code></td>
+        <td>~ $10.00 USD</td>
+        <td>1</td>
+        <td>emergency stop button</td>
+        <td>n/a</td>
+        <td>n/a</td>
+        <td>n/a</td>
+        </tr>
+        <tr>
+        <td><code>3D Printed Parts</code></td>
+        <td>$0.77 USD</td>
+        <td>55g</td>
+        <td>arm handle and mounting feet</td>
+        <td>n/a</td>
+        <td>shop materials</td>
+        <td>n/a</td>
+        </tr>
+    </tbody>
+    </table>
+    <p><strong>Budget Used: $264</strong></p>
+    <p><strong>Total Cost: $394</strong></p>
+
+</section>
+
+<hr>
+
+<section id="data-energy-flow">
+  <h2>Data and Energy Flow</h2>
+
+  <h3>Data and Energy Flow Diagram</h3>
+  <img src="media/System_Diagram_Electrical.png" alt="Data and Energy Flow Diagram">
+
+  <h3>Explanation</h3>
+  <p>
+    Diagram of the electrical system architecture with data and energy flows. Our motor is powered by a 11.1V (3s) LiPo battery, and our Arduino Uno is powered by a 5V battery pack. The Arduino supplies power to our sensors, a 120Ω strain gauge to detect the force someone is exerting on the arm and a MT6701 magnetic encoder, which reads the position of the arm. The Arduino reads sensor measurements over I2C, processes the measurements, and sends appropriate pulse width modulation (PWM) control signals to the Rev Spark MAX ESC, driving the motor. 
+  </p>
+</section>
+
+
+<hr>
+
+<section id="software">
+    <h2>Evolution of the Code</h2>
+    
+    <ol>
+        <li>
+            <strong>Initial Logic:</strong>
+            <ul>
+                <li>Ghost moves toward player.</li>
+                <li>Ghost runs from player powered up by a power pellet.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Second Iteration:</strong>
+            <ul>
+                <li>Ghost hides when it is not "it".</li>
+                <li>Ghost seeks when it is "it".</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Final Iteration:</strong>
+            <ul>
+                <li>Ghost opens arms and waits.</li>
+                <li>When player approaches ghost, they hug and become friends.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Final Code Design Elements</h3>
+    <br />
+    <p><strong>Code Repository:</strong> <a href="https://github.com/">GitHub Link</a></p>
+    <br />
+</section>
+
+<section id="electrical">
+    <h3>Circuit Design</h3>
+    <p>The circuit has been eated by a ghost.</p>
+
+    <h3>System Diagrams</h3>
+    <h4>Circuit Design</h4>
+    <p><strong>Description:</strong> The circuit tried to fry the ghost.</p>
+    <p><strong>Diagram:</strong></p>
+    <img src="media/red-ghost.png" alt="Circuit Diagram">
+</section>
+
+<hr>
+
+<section id="mechanical">
+    <h2>Mechanical Aspects</h2>
+  
+    <article id="ghost-box">
+      <h3>Box</h3>
+      <p><strong>Design Concepts:</strong></p>
+      <div class="image-container">
+        <img src="media/pink-ghost.png" alt="box">
+      </div>
+    </article>
+      
+  </section>
+  
+
+<hr>
+
+<section id="prototype">
+    <h2>Prototype</h2>
+    
+    <p>
+      It all came together.
+    </p>
+       
+    <h3>Key Features</h3>
+  
+    <h3>Prototype Gallery</h3>
+    <div class="image-container">
+      <img src="media/ghosts.png" alt="prototype">
+    </div>
+  
+  </section>
+  
+
+</body>
+</html>
