@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AATV | PIE Fall 2026</title>
+	<meta name="description" content="AATV: PIE Fall 2026 final project. Design process, system diagrams, electrical, mechanical and software design, and full bill of materials.">
+	<link rel="stylesheet" href="styles.css">
+	<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!--
+	==========================================================================
+	HOW TO USE THIS TEMPLATE
+	--------------------------------------------------------------------------
+	* Anything with class="ph" is a placeholder prompt. Replace it with your own
+	  writing and remove the "ph" class. The maroon badge in the bottom-right
+	  corner counts how many are left.
+	* Anything with class="media-ph" is an image/video slot. Swap the <div> for
+	  <img src="images/..." alt="..."> or a <video>/<iframe> (examples inline).
+	* Course rule: NO generative AI for process/reflection text or pictures.
+	  Every sentence on this page must be written and proofread by the team.
+	* The BOM table is real data from BOM.md. Totals are calculated by script.js
+	  from the data-* attributes on each row; see the comment above the table.
+	==========================================================================
+-->
+
+<nav class="nav" aria-label="Sections">
+	<div class="wrap">
+		<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AATV</a>
+		<div class="nav-links">
+			<a href="#overview">Overview</a>
+			<a href="#demo">Demo</a>
+			<a href="#system">System</a>
+			<a href="#process">Process</a>
+			<a href="#mechanical">Mechanical</a>
+			<a href="#electrical">Electrical</a>
+			<a href="#software">Software</a>
+			<a href="#bom">BOM</a>
+			<a href="#team">Team</a>
+		</div>
+	</div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+	<div class="wrap">
+		<div class="eyebrow">PIE · ENGR2110 · Fall 2026</div>
+		<h1>AATV<span class="accent">.</span></h1>
+		<p class="lede ph">One or two sentences: what is AATV and what does it do? Spell out the acronym here.</p>
+		<div class="hero-actions">
+			<a class="btn btn-primary" href="#demo">See it in action ↓</a>
+			<!-- Replace href with your code repository -->
+			<a class="btn btn-ghost" href="#software">Source code →</a>
+			<a class="btn btn-ghost" href="#bom">Bill of materials</a>
+		</div>
+
+		<div class="hero-stats">
+			<div><span class="k">Reimbursed spend</span><span class="v" data-bind="purchased">—</span></div>
+			<div><span class="k">Replication cost</span><span class="v" data-bind="replication">—</span></div>
+			<div><span class="k">BOM line items</span><span class="v" data-bind="count">—</span></div>
+			<div><span class="k">Team</span><span class="v"><span class="ph">#</span> people</span></div>
+		</div>
+	</div>
+</header>
+
+<main>
+
+<!-- ============================ 01 OVERVIEW ============================ -->
+<section class="block" id="overview">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">01</div>
+			<div>
+				<h2>Project overview</h2>
+				<p>What we set out to build, and why.</p>
+			</div>
+		</div>
+
+		<div class="grid-2 reveal">
+			<div class="stack">
+				<p class="ph">High-level summary (1–2 paragraphs). What problem does AATV address? Who or what is it for? What does the finished system do, in plain language a non-engineer can follow?</p>
+				<p class="ph">Where did the idea come from? Anything about the context (pool, lake, research lab, etc.) a reader should know.</p>
+			</div>
+			<div class="card">
+				<h3>Objectives</h3>
+				<ol class="objectives">
+					<li><span class="ph">Objective 1 (e.g., a measurable target you set at the start)</span></li>
+					<li><span class="ph">Objective 2</span></li>
+					<li><span class="ph">Objective 3</span></li>
+					<li><span class="ph">Stretch goal, and whether you reached it</span></li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 02 DEMO ============================ -->
+<section class="block dark" id="demo">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">02</div>
+			<div>
+				<h2>Final system in action</h2>
+				<p>Photos and video of the final integrated vehicle.</p>
+			</div>
+		</div>
+
+		<figure class="reveal">
+			<!--
+				YouTube:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="AATV demo" allowfullscreen></iframe>
+				Local:    <video src="images/demo.mp4" controls playsinline poster="images/demo-poster.jpg"></video>
+			-->
+			<div class="media-ph wide">
+				<div><strong>Hero video: final system running</strong>Swap for an &lt;iframe&gt; or &lt;video&gt; (see comment)</div>
+			</div>
+			<figcaption class="ph">Caption: where/when was this filmed, and what is the vehicle doing in this clip?</figcaption>
+		</figure>
+
+		<div class="gallery reveal">
+			<figure>
+				<div class="media-ph"><div><strong>Photo</strong><code>images/final-1.jpg</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+			<figure>
+				<div class="media-ph"><div><strong>Photo</strong><code>images/final-2.jpg</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+			<figure>
+				<div class="media-ph"><div><strong>Photo</strong><code>images/final-3.jpg</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+		</div>
+
+		<div class="subhead">What worked, what didn't</div>
+		<div class="grid-2 reveal">
+			<div class="card">
+				<h3>Demonstrated <span class="tag maroon">Working</span></h3>
+				<p class="ph">List the behaviours you showed working on demo day.</p>
+			</div>
+			<div class="card">
+				<h3>Not yet working <span class="tag outline">Known issues</span></h3>
+				<p class="ph">If anything couldn't be demonstrated, show your last integrated prototype and explain what you suspect the problem is. Delete this card if everything worked.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 03 SYSTEM ============================ -->
+<section class="block" id="system">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">03</div>
+			<div>
+				<h2>System architecture</h2>
+				<p>How the subsystems connect: energy, data, and mechanical interfaces.</p>
+			</div>
+		</div>
+
+		<figure class="reveal">
+			<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
+			<figcaption class="ph">Note that future iterations will include a solenoid valve and a 24 volt stepper</figcaption>
+		</figure>
+
+		<div class="subhead">Subsystems</div>
+		<div class="grid-3 reveal">
+			<div class="card">
+				<h3>Propulsion &amp; ballast</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+			<div class="card">
+				<h3>Power</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+			<div class="card">
+				<h3>Control &amp; sensing</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+			<div class="card">
+				<h3>Hull &amp; sealing</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+			<div class="card">
+				<h3>Software</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+			<div class="card">
+				<h3>Operator interface</h3>
+				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 04 PROCESS ============================ -->
+<section class="block alt" id="process">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">04</div>
+			<div>
+				<h2>Design process</h2>
+				<p>How the design changed from sprint to sprint, and the trade-offs our time and budget forced along the way.</p>
+			</div>
+		</div>
+
+		<div class="timeline reveal">
+			<div class="step card">
+				<div class="meta">SPRINT 1 · <span class="ph">dates</span></div>
+				<h3>Sprint 1</h3>
+				<p class="ph">Goal for the sprint, what you built or tested, what you learned, and what changed as a result.</p>
+				<div class="media-ph wide"><div><strong>Sprint 1 prototype photo</strong><code>images/sprint1.jpg</code></div></div>
+			</div>
+			<div class="step card">
+				<div class="meta">SPRINT 2 · <span class="ph">dates</span></div>
+				<h3>Sprint 2</h3>
+				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
+				<div class="media-ph wide"><div><strong>Sprint 2 prototype photo</strong><code>images/sprint2.jpg</code></div></div>
+			</div>
+			<div class="step card">
+				<div class="meta">SPRINT 3 · <span class="ph">dates</span></div>
+				<h3>Sprint 3</h3>
+				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
+				<div class="media-ph wide"><div><strong>Sprint 3 prototype photo</strong><code>images/sprint3.jpg</code></div></div>
+			</div>
+			<div class="step card final">
+				<div class="meta">FINAL · <span class="ph">dates</span></div>
+				<h3>Final integration</h3>
+				<p class="ph">How the final system came together, and what you'd do next with more time.</p>
+			</div>
+		</div>
+
+		<div class="subhead">Key trade-offs</div>
+		<!--
+			One card per major decision. Tag each with what drove it: budget, time,
+			familiarity, availability, safety, etc. Duplicate or delete as needed.
+			The titles below are prompts drawn from choices visible in our BOM;
+			rename or replace them.
+		-->
+		<div class="stack reveal">
+			<article class="card decision">
+				<header>
+					<h3>Decision: <span class="ph">e.g., potting leads through cable glands vs. Deutsch connectors</span></h3>
+					<div class="tags"><span class="tag">budget</span><span class="tag">time</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p class="ph">What was the other path, and what would it have taken?</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p class="ph">What you went with.</p>
+				</div>
+				<div class="why">
+					<p class="ph">Why: the reasoning (cost, schedule, parts on hand, team experience). Note when the other option makes more sense for someone with a different budget or timeline.</p>
+				</div>
+			</article>
+
+			<article class="card decision">
+				<header>
+					<h3>Decision: <span class="ph">e.g., Raspberry Pi 4 + Pico split vs. a single controller</span></h3>
+					<div class="tags"><span class="tag">familiarity</span><span class="tag">availability</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p class="ph">What was the other path?</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p class="ph">What you went with.</p>
+				</div>
+				<div class="why">
+					<p class="ph">Why.</p>
+				</div>
+			</article>
+
+			<article class="card decision">
+				<header>
+					<h3>Decision: <span class="ph">e.g., water-bladder ballast with pump + valve vs. alternative depth control</span></h3>
+					<div class="tags"><span class="tag">budget</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p class="ph">What was the other path?</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p class="ph">What you went with.</p>
+				</div>
+				<div class="why">
+					<p class="ph">Why.</p>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 05 MECHANICAL ============================ -->
+<section class="block" id="mechanical">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">05</div>
+			<div>
+				<h2>Mechanical design</h2>
+				<p>Hull, endcaps, sealing, buoyancy, and mounting.</p>
+			</div>
+		</div>
+
+		<div class="grid-2 reveal">
+			<figure>
+				<div class="media-ph"><div><strong>CAD render: full assembly</strong><code>images/cad-assembly.png</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+			<figure>
+				<div class="media-ph"><div><strong>CAD: exploded view / section</strong><code>images/cad-exploded.png</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+		</div>
+
+		<div class="grid-2 reveal" style="margin-top:28px">
+			<div class="card">
+				<h3>Hull &amp; endcaps</h3>
+				<p class="ph">Describe the polycarbonate hull and PETG endcaps: dimensions, print settings, how they're fastened (threaded inserts?), and why.</p>
+			</div>
+			<div class="card">
+				<h3>Sealing &amp; waterproofing</h3>
+				<p class="ph">O-ring gland design, cable glands and potting, dryboxes. How did you test for leaks? What failed along the way?</p>
+			</div>
+			<div class="card">
+				<h3>Buoyancy &amp; ballast</h3>
+				<p class="ph">Foam tubes, water bladder, pump/valve layout. Include your buoyancy/mass calculation.</p>
+			</div>
+			<div class="card">
+				<h3>Actuators &amp; mounting</h3>
+				<p class="ph">Thruster and servo mounting, control surfaces, how loads are carried.</p>
+			</div>
+		</div>
+
+		<div class="callout reveal">
+			<h4>Analysis</h4>
+			<p class="ph">Show any mechanical analysis: buoyancy balance, centre of mass vs. centre of buoyancy, O-ring squeeze, depth/pressure rating, thrust estimates. Equations, numbers, or screenshots of spreadsheets are all fine.</p>
+		</div>
+
+		<p class="reveal"><span class="ph">Link to CAD files (Onshape / GrabCAD / repo)</span></p>
+	</div>
+</section>
+
+<!-- ============================ 06 ELECTRICAL ============================ -->
+<section class="block alt" id="electrical">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">06</div>
+			<div>
+				<h2>Electrical design</h2>
+				<p>Power distribution, protection, switching, and sensing.</p>
+			</div>
+		</div>
+
+		<figure class="reveal">
+			<div class="media-ph wide"><div><strong>Full schematic</strong>KiCad export or clean hand drawing<br><code>images/schematic.png</code></div></div>
+			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
+		</figure>
+
+		<div class="subhead">Power rails</div>
+		<!-- Values below come directly from our BOM notes. Verify against the final build. -->
+		<div class="table-wrap reveal">
+			<table class="spec">
+				<thead>
+					<tr><th>Rail / path</th><th>Source</th><th>Protection</th><th>Loads</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Main battery</td><td>Zeee 3S LiPo, 5200 mAh</td><td>Main fuse F1 → kill switch</td><td>Bus bars → all high-current loads</td></tr>
+					<tr><td>12 V bus</td><td>Battery via bus bars</td><td>F3</td><td>Solenoid valve (switched by Q2)</td></tr>
+					<tr><td>7.5 V servo rail</td><td>Buck converter, 20 A</td><td>1000 µF bulk cap at output</td><td>Savox SW-1250MG ×2, Hitec DB777WP ×2</td></tr>
+					<tr><td>24 V pump rail</td><td>12 → 24 V boost, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
+					<tr><td>Thruster</td><td><span class="ph">source</span></td><td><span class="ph">fuse</span></td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
+					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 4 → Pico over USB</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="grid-2 reveal" style="margin-top:28px">
+			<div class="card">
+				<h3>Switching board (U6)</h3>
+				<p class="ph">Explain the low-side MOSFET switches (Q1, Q2 IRLZ44N) and flyback diodes (D3, D4 1N5822): why logic-level, why Schottky, gate resistor values.</p>
+			</div>
+			<div class="card">
+				<h3>Battery monitoring</h3>
+				<p class="ph">ADS1115 + JST-XH balance lead: divider resistor values and how cell voltages are computed.</p>
+			</div>
+			<div class="card">
+				<h3>Sensors</h3>
+				<p class="ph">Tritech Micron sonar and leak sensor wiring and interfaces.</p>
+			</div>
+			<div class="card">
+				<h3>Wiring &amp; harnessing</h3>
+				<p class="ph">Wire gauges (14 AWG outer / 20 AWG inner), terminals, how wires pass through the hull.</p>
+			</div>
+		</div>
+
+		<div class="callout reveal">
+			<h4>Analysis</h4>
+			<p class="ph">Power budget (current draw per load, worst case total vs. battery and converter ratings), fuse sizing rationale, expected runtime, voltage-divider calculations.</p>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 07 SOFTWARE ============================ -->
+<section class="block dark" id="software">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">07</div>
+			<div>
+				<h2>Software &amp; firmware</h2>
+				<p>What runs where, how the pieces talk, and how to run it yourself.</p>
+			</div>
+		</div>
+
+		<!-- Replace href with your repo URL -->
+		<a class="repo-card reveal" href="#" rel="noopener">
+			<span class="icon">&lt;/&gt;</span>
+			<span><b>Complete source code</b><small class="ph">github.com/your-org/aatv</small></span>
+			<span class="arrow">→</span>
+		</a>
+
+		<div class="grid-2 reveal" style="margin-top:28px">
+			<figure>
+				<div class="media-ph"><div><strong>Software architecture diagram</strong>Processes, threads, message flow<br><code>images/software-arch.png</code></div></div>
+				<figcaption class="ph">Caption</figcaption>
+			</figure>
+			<div class="stack">
+				<div class="card">
+					<h3>Raspberry Pi 4 <span class="tag outline">high level</span></h3>
+					<p class="ph">What it runs (controller input, sonar processing, etc.), language, and main loop structure.</p>
+				</div>
+				<div class="card">
+					<h3>Raspberry Pi Pico <span class="tag outline">firmware</span></h3>
+					<p class="ph">What it runs (servo PWM, pump/valve switching, BMS reads), language, how it talks to the Pi.</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="subhead">External dependencies</div>
+		<ul class="deps reveal">
+			<li><b class="ph">OS on the Raspberry Pi 4 + version</b><small>Pi 4</small></li>
+			<li><b class="ph">Pico runtime/SDK (MicroPython / C SDK / Arduino) + version</b><small>Pico</small></li>
+			<li><b class="ph">Language + version</b><small>Pi 4</small></li>
+			<li><b class="ph">Controller input library</b><small>Pi 4</small></li>
+			<li><b class="ph">Sonar interface library / driver</b><small>Pi 4</small></li>
+			<li><b class="ph">ADS1115 library</b><small>Pico</small></li>
+		</ul>
+
+		<div class="subhead">Build &amp; run</div>
+		<div class="card reveal">
+			<p class="ph">Step-by-step: flash the Pico, set up the Pi, pair the controller, start the code. Someone with the same parts should be able to get it running from this alone.</p>
+		</div>
+	</div>
+</section>
+
+<!-- ============================ 08 BOM ============================ -->
+<section class="block" id="bom">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">08</div>
+			<div>
+				<h2>Bill of materials</h2>
+				<p>Every part in the final vehicle. Free or already-owned parts include an estimated cost, so the replication total is what another team would pay to rebuild AATV from scratch.</p>
+			</div>
+		</div>
+
+		<div class="bom-summary reveal">
+			<div class="stat feature">
+				<span class="k">Replication cost</span>
+				<span class="v" data-bind="replication">—</span>
+				<span class="s" data-bind="replication-note"></span>
+			</div>
+			<div class="stat">
+				<span class="k">Reimbursed spend</span>
+				<span class="v" data-bind="purchased">—</span>
+				<span class="s">Purchased with course budget</span>
+			</div>
+			<div class="stat">
+				<span class="k">Owned / free (est.)</span>
+				<span class="v" data-bind="free">—</span>
+				<span class="s">Estimated market value</span>
+			</div>
+			<div class="stat">
+				<span class="k">Line items</span>
+				<span class="v" data-bind="count">—</span>
+				<span class="s" data-bind="missing-note"></span>
+			</div>
+		</div>
+
+		<!-- Set data-budget to 250 or 350 (if approved). -->
+		<div class="budget reveal" id="budget" data-budget="350">
+			<div class="budget-top">
+				<span>Course budget used</span>
+				<span><b data-bind="purchased">—</b> of <b data-bind="budget">—</b></span>
+			</div>
+			<div class="meter"><span></span></div>
+			<div class="budget-note"></div>
+		</div>
+
+		<div class="bom-tools reveal" role="toolbar" aria-label="Filter BOM">
+			<button class="chip" data-filter="all" aria-pressed="true">All</button>
+			<button class="chip" data-filter="purchased" aria-pressed="false">Purchased</button>
+			<button class="chip" data-filter="owned" aria-pressed="false">Owned / free</button>
+			<button class="chip" data-filter="stock" aria-pressed="false">Lab stock</button>
+			<button class="chip" data-filter="needs" aria-pressed="false">Needs estimate</button>
+			<input class="bom-search" type="search" placeholder="Search parts…" aria-label="Search parts">
+		</div>
+
+		<!--
+			HOW EACH ROW WORKS
+			  data-source = purchased | owned | stock | tbd
+			  data-unit   = unit cost actually paid (purchased items)
+			  data-est    = estimated unit cost for free/owned/stock items (fill these in!)
+			  data-qty    = quantity in the final build (leave "" if unknown)
+			  data-flag   = optional short warning shown under the name
+			script.js fills in the Unit, Line total and Source columns plus all totals.
+		-->
+		<div class="table-wrap reveal">
+			<table id="bom-table">
+				<thead>
+					<tr>
+						<th>Component</th>
+						<th>Description</th>
+						<th class="num">Qty</th>
+						<th class="num">Unit</th>
+						<th class="num">Line total</th>
+						<th>Source</th>
+						<th>Part #</th>
+						<th>Links</th>
+					</tr>
+				</thead>
+
+				<tbody data-group="Propulsion &amp; ballast">
+					<tr data-source="purchased" data-unit="66.99" data-qty="1">
+						<td>Underwater thruster (Diamond Dynamics)</td>
+						<td class="desc">Bidirectional brushless thruster (propeller), 5–13 A</td>
+						<td class="pn">B09BVKB3KD</td>
+						<td class="links"><a href="https://www.amazon.com/DIAMONDDYNAMICS-Underwater-bi-Directional-Photography-Exploration/dp/B09BVKB3KD">Amazon</a><a href="https://www.amazon.com/APISQUEEN-Brushless-Underwater-Thruster-Inflatable/dp/B0BW9TLCYZ">Alt 1</a><a href="https://www.amazon.com/ApisQueen-Underwater-Waterproof-Brushless-Inflatable/dp/B0H98ZL9DV">Alt 2</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="39.00" data-qty="1">
+						<td>Solenoid valve, 12 V normally closed</td>
+						<td class="desc">Pump system valve; direct-acting (zero minimum pressure); runs from the 12 V bus through F3</td>
+						<td class="pn">B0H285QRFH</td>
+						<td class="links"><a href="https://www.amazon.com/Underwater-Fountain-Stainless-Waterproof-12VDC-NORMALLY/dp/B0H285QRFH">Amazon</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Rule bilge pump (standard 360–1100 GPH)</td>
+						<td class="desc">Bilge pump</td>
+						<td class="pn"></td>
+						<td class="links"><a href="https://www.xylem.com/siteassets/brand/rule/resources/manual/bilge-pump-standard-360-1100-gph.pdf">Datasheet</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Running water bladder</td>
+						<td class="desc">Ballast</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="2">
+						<td>Savox SW-1250MG servo</td>
+						<td class="desc">Waterproof digital metal-gear servo, 0.005–0.15–2.4 A</td>
+						<td class="pn">SW-1250MG</td>
+						<td class="links"><a href="https://savox-servo.com/en/product/SW-1250MG/savox-servo-sw-1250mg-digital-high-voltage-coreless-motor-waterproof-metal-gear">Savox</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="2">
+						<td>Hitec DB777WP servo</td>
+						<td class="desc">Waterproof 32-bit low-profile metal-case servo, 0.035–0.3–4 A</td>
+						<td class="pn">DB777WP</td>
+						<td class="links"><a href="https://hitecrcd.com/db777wp-32-bit-low-profile-waterproof-metal-case-servo/">Hitec</a></td>
+					</tr>
+				</tbody>
+
+				<tbody data-group="Power">
+					<tr data-source="purchased" data-unit="56.79" data-qty="1">
+						<td>Zeee 3S LiPo battery 5200 mAh</td>
+						<td class="desc">Main power</td>
+						<td class="pn">B0FWB7486K</td>
+						<td class="links"><a href="https://www.amazon.com/Zeee-Battery-5200mAh-Connector-Airplane/dp/B0FWB7486K">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="16.99" data-qty="1">
+						<td>3S LiPo balance charger</td>
+						<td class="desc">Charges main battery; 2S–4S, 5 A+, JST-XH balance port; add a LiPo-safe bag (skip if lab has one)</td>
+						<td class="pn">B0FPDJP4GK</td>
+						<td class="links"><a href="https://www.amazon.com/SSUPCHG-Battery-Charger-Balance-Chargers/dp/B0FPDJP4GK">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="9.99" data-qty="1">
+						<td>EC5 pigtails, 3 pairs</td>
+						<td class="desc">Battery to main fuse F1 and kill switch; 12 AWG silicone, 10–15 cm, 40 A+</td>
+						<td class="pn">B0BLLL4FFS</td>
+						<td class="links"><a href="https://www.amazon.com/dp/B0BLLL4FFS">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.29" data-qty="1">
+						<td>Waterproof fuse holders + fuses</td>
+						<td class="desc">Fuses and holders</td>
+						<td class="pn">B0D7D25G62</td>
+						<td class="links"><a href="https://www.amazon.com/Upgraded-Waterproof-Standard-YNZDRWA-Holders/dp/B0D7D25G62">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="8.99" data-qty="1">
+						<td>Waterproof kill switch (FUAUJUE)</td>
+						<td class="desc">Emergency shutoff; rated 25 A DC continuous or more</td>
+						<td class="pn">B0H1G41XJX</td>
+						<td class="links"><a href="https://www.amazon.com/FUAUJUE-Waterproof-Switchs-Outdoor-Camping/dp/B0H1G41XJX">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="12.99" data-qty="1">
+						<td>Bus bars (OONO)</td>
+						<td class="desc">High-current power distribution</td>
+						<td class="pn">B09D3BV22M</td>
+						<td class="links"><a href="https://www.amazon.com/OONO-Position-Terminal-Distribution-Module/dp/B09D3BV22M">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="23.99" data-qty="1">
+						<td>Buck converter 7.5 V 20 A (WSOLDMA)</td>
+						<td class="desc">Voltage step down, 20 A</td>
+						<td class="pn"></td>
+						<td class="links"><a href="https://a.co/d/06rSrVbq">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="14.96" data-qty="1">
+						<td>12 V to 24 V boost converter, waterproof, with fuse</td>
+						<td class="desc">Boost for bilge pump; 12 V in, 24 V out, 3 A; fed through F2 (2.5 A)</td>
+						<td class="pn">B07V7F93JP</td>
+						<td class="links"><a href="https://www.amazon.com/Voltage-Regulator-Converter-Waterproof-Transformer/dp/B07V7F93JP">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="6.99" data-qty="1">
+						<td>Electrolytic capacitor 1000 µF (16 V+)</td>
+						<td class="desc">Bulk capacitor on the servo rail at the buck output; also 100 nF ceramic ×4 (from lab stock)</td>
+						<td class="pn">B0FVG77HZV</td>
+						<td class="links"><a href="https://www.amazon.com/12-5x20mm-Electrolytic-Capacitor-mircofarad-Capacitors/dp/B0FVG77HZV">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="20.89" data-qty="1">
+						<td>Anker portable battery pack</td>
+						<td class="desc">Raspberry Pi 4 power</td>
+						<td class="pn">B0D5CLSMFB</td>
+						<td class="links"><a href="https://www.amazon.com/Anker-Portable-Charger-PowerIQ-Battery/dp/B0D5CLSMFB">Amazon</a></td>
+					</tr>
+				</tbody>
+
+				<tbody data-group="Control, sensing &amp; compute">
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Raspberry Pi 4</td>
+						<td class="desc">Computation</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Raspberry Pi Pico</td>
+						<td class="desc">Microcontroller</td>
+						<td class="pn"></td>
+						<td class="links"><a href="https://pico.pinout.xyz/#i=asiup">Pinout</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.99" data-qty="1">
+						<td>ADS1115 breakout</td>
+						<td class="desc">16-bit ADC for BMS cell monitoring</td>
+						<td class="pn">B0DZSP4CG8</td>
+						<td class="links"><a href="https://www.amazon.com/Converter-Precision-Development-Programmable-Amplifier/dp/B0DZSP4CG8">Amazon</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Tritech Micron sonar</td>
+						<td class="desc">Ultrasonic sensor</td>
+						<td class="pn">Micron Sonar</td>
+						<td class="links"><a href="https://www.tritech.co.uk/files/Datasheets/Micron-Sonar-2023-datasheet-rev8.pdf">Datasheet</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Arduino leak sensor</td>
+						<td class="desc">Leak detection</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Xbox/PS Bluetooth controller</td>
+						<td class="desc">Control input</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="purchased" data-unit="9.99" data-qty="1">
+						<td>IRLZ44N logic-level N-MOSFET, 10-pack</td>
+						<td class="desc">Q1, Q2: Pico switches pump and valve (low side)</td>
+						<td class="pn">IRLZ44N</td>
+						<td class="links"><a href="https://www.amazon.com/dp/B0CBKH4XGL">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="5.99" data-qty="1">
+						<td>1N5822 Schottky diode, 30-pack</td>
+						<td class="desc">D3, D4: clamp pump and valve turn-off spikes; 40 V+ reverse, 3 A+ forward</td>
+						<td class="pn">1N5822</td>
+						<td class="links"><a href="https://www.amazon.com/dp/B0FC2CBJ57">Amazon</a></td>
+					</tr>
+					<tr data-source="stock" data-est="" data-qty="1">
+						<td>Resistor assortment (1/4 W, 1% metal film)</td>
+						<td class="desc">220 Ω ×7, 10k ×3, 100k ×3, 47k ×1, 200k ×1, 330k ×1, 4.7k ×2 (optional I²C pull-ups)</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="purchased" data-unit="8.99" data-qty="1">
+						<td>Solderable breadboard (EPLZON)</td>
+						<td class="desc">Holds the Pico and the U6 switch board (Q1, Q2, D3, D4, R14, R18)</td>
+						<td class="pn">B09X1CV9ST</td>
+						<td class="links"><a href="https://www.amazon.com/EPLZON-Solder-able-Breadboard-Electronics-Compatible/dp/B09X1CV9ST">Amazon</a></td>
+					</tr>
+				</tbody>
+
+				<tbody data-group="Wiring &amp; connectors">
+					<tr data-source="purchased" data-unit="14.99" data-qty="1">
+						<td>14 AWG marine wire (15 ft)</td>
+						<td class="desc">Outer wiring, 10 A</td>
+						<td class="pn">B0DZW2VS99</td>
+						<td class="links"><a href="https://www.amazon.com/dp/B0DZW2VS99">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="12.89" data-qty="1">
+						<td>20 AWG stranded wire (Fermerry)</td>
+						<td class="desc">Inner wiring, 15 A</td>
+						<td class="pn">B089CFST2X</td>
+						<td class="links"><a href="https://www.amazon.com/Fermerry-Stranded-Electronic-Electrical-Automotive/dp/B089CFST2X">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="13.99" data-qty="1">
+						<td>Screw-in terminal connectors (Molence)</td>
+						<td class="desc">Wire to board connection, 22–14 AWG</td>
+						<td class="pn">B0CH8RHCNY</td>
+						<td class="links"><a href="https://www.amazon.com/Molence-Terminal-Connector-Terminals-22-14AWG/dp/B0CH8RHCNY">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.99" data-qty="1">
+						<td>JST-XH 4-pin connector</td>
+						<td class="desc">BMS connector</td>
+						<td class="pn">B0DLMMF4GT</td>
+						<td class="links"><a href="https://www.amazon.com/ZSDZFYLLK-2-54mm-Connector-Silicone-XH2-54/dp/B0DLMMF4GT">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="6.88" data-qty="1">
+						<td>USB-A to micro-B cable, 3 m</td>
+						<td class="desc">Pico power and data</td>
+						<td class="pn">B071S5NTDR</td>
+						<td class="links"><a href="https://www.amazon.com/Amazon-Basics-Charging-Transfer-Gold-Plated/dp/B071S5NTDR">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.08" data-qty="2">
+						<td>Clear vinyl tubing (EZ-FLO)</td>
+						<td class="desc">Pressure release and USB sheathing</td>
+						<td class="pn">B08SNXDMJ5</td>
+						<td class="links"><a href="https://www.amazon.com/EZ-FLO-98568-Clear-Vinyl-Tubing/dp/B08SNXDMJ5">Amazon</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="21.99" data-qty="1" data-flag="Not in current wiring: set qty to 0 or remove">
+						<td>Deutsch connector kit</td>
+						<td class="desc">Waterproof connectors; leads are currently potted through glands instead</td>
+						<td class="pn">B0C49CY5T8</td>
+						<td class="links"><a href="https://www.amazon.com/dp/B0C49CY5T8">Amazon</a></td>
+					</tr>
+				</tbody>
+
+				<tbody data-group="Hull &amp; sealing">
+					<tr data-source="owned" data-est="" data-qty="1">
+						<td>Large polycarbonate tube</td>
+						<td class="desc">Hull (absorbs a little water)</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="stock" data-est="" data-qty="1">
+						<td>PETG filament</td>
+						<td class="desc">Endcap material</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="purchased" data-unit="14.74" data-qty="1">
+						<td>Gasket O-ring</td>
+						<td class="desc">Gasket</td>
+						<td class="pn">9452K182</td>
+						<td class="links"><a href="https://www.mcmaster.com/9452K182/">McMaster</a></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.95" data-qty="2" data-flag="Marked not final in BOM.md: confirm">
+						<td>Threaded insert (×5)</td>
+						<td class="desc">Gasket (depends on flow rate)</td>
+						<td class="pn">94459A756</td>
+						<td class="links"><a href="https://www.mcmaster.com/94459A756/">McMaster</a></td>
+					</tr>
+					<tr data-source="tbd" data-est="" data-qty="1">
+						<td>Epoxy (two-part potting / marine)</td>
+						<td class="desc">Potting for glands G3 and G4; low viscosity, bonds to nylon glands and PVC/silicone jackets, 30+ min working time</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="purchased" data-unit="7.79" data-qty="1">
+						<td>Large drybox (Otdorpatio, 200×120×75 mm)</td>
+						<td class="desc">Holds all electronics</td>
+						<td class="pn">B0DX767NP3</td>
+						<td class="links"><a href="https://www.amazon.com/Otdorpatio-Electrical-Waterproof-Electronic-200x120x75mm/dp/B0DX767NP3">Amazon</a></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="">
+						<td>Small dryboxes</td>
+						<td class="desc">Enclosures</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+					<tr data-source="owned" data-est="" data-qty="2">
+						<td>Foam tubes</td>
+						<td class="desc">Buoyancy</td>
+						<td class="pn"></td>
+						<td class="links"></td>
+					</tr>
+				</tbody>
+
+				<tfoot>
+					<tr><td colspan="4">Reimbursed spend (purchased)</td><td class="num" data-bind="purchased">—</td><td colspan="3"></td></tr>
+					<tr><td colspan="4">Total replication cost (incl. estimates for free parts)</td><td class="num" data-bind="replication">—</td><td colspan="3" data-bind="replication-note"></td></tr>
+				</tfoot>
+			</table>
+		</div>
+
+		<div class="legend">
+			<span><span class="src purchased">Purchased</span> Bought with course budget</span>
+			<span><span class="src owned">Owned</span> Already owned / borrowed; cost is our estimate</span>
+			<span><span class="src stock">Lab stock</span> Taken from shop stock; cost is our estimate</span>
+			<span><span class="src tbd">TBD</span> Source not recorded yet</span>
+		</div>
+
+		<p style="margin-top:22px"><span class="ph">Optional note on where costs came from (e.g., which retailer listings you used to estimate owned parts) and anything you'd buy differently with a bigger budget.</span></p>
+	</div>
+</section>
+
+<!-- ============================ 09 TEAM ============================ -->
+<section class="block alt" id="team">
+	<div class="wrap">
+		<div class="section-head reveal">
+			<div class="section-num">09</div>
+			<div>
+				<h2>Team</h2>
+				<p>Who built AATV.</p>
+			</div>
+		</div>
+
+		<div class="team reveal">
+			<div class="member">
+				<div class="media-ph"><div><strong>Photo</strong></div></div>
+				<b class="ph">Name</b>
+				<small class="ph">Role / focus areas</small>
+			</div>
+			<div class="member">
+				<div class="media-ph"><div><strong>Photo</strong></div></div>
+				<b class="ph">Name</b>
+				<small class="ph">Role / focus areas</small>
+			</div>
+			<div class="member">
+				<div class="media-ph"><div><strong>Photo</strong></div></div>
+				<b class="ph">Name</b>
+				<small class="ph">Role / focus areas</small>
+			</div>
+			<div class="member">
+				<div class="media-ph"><div><strong>Photo</strong></div></div>
+				<b class="ph">Name</b>
+				<small class="ph">Role / focus areas</small>
+			</div>
+		</div>
+
+		<div class="subhead">Reflection</div>
+		<div class="grid-2 reveal">
+			<p class="ph">What went well as a team? What would you do differently?</p>
+			<p class="ph">Advice for a team trying to rebuild or extend AATV.</p>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>AATV · Principles of Integrated Engineering · Olin College · Fall 2026</span>
+		<span><a href="https://olincollege.github.io/pie-2026">All PIE 2026 projects</a> · <a href="#top">Back to top ↑</a></span>
+	</div>
+</footer>
+
+<button class="todo-badge" type="button" hidden title="Jump to the next placeholder"></button>
+
+<script src="script.js"></script>
+</body>
+</html>
