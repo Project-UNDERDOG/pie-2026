@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical · A-Salt Tanks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">A-<span>SALT</span> TANKS</a>
+<a class="l" href="index.html">Home</a><a class="l" href="team.html">Team</a><a class="l" href="budget.html">Budget</a><a class="l" href="timeline.html">Timeline</a><a class="l" href="software.html">Software</a><a class="l on" href="electrical.html">Electrical</a><a class="l" href="mechanical.html">Mechanical</a><a class="l" href="appendix.html">Appendix</a></header>
+<main>
+<h1>Electrical</h1>
+<p class="lead">Lead: Serene Luo. Motor drivers, power, and keeping the camera and ESP-32 from fighting over supply.</p>
+<p>See where everything connects in the <a href="index.html#system">full system architecture</a>.</p>
+<ul class="timeline">
+<li><b>First testing</b>Motor drivers turned out finicky and burned out easily, so we went through several. Here is what went wrong and what we changed:
+<ul>
+<li><b>Powering the H-bridge and PWM pins.</b> We didn't know how to power them at first, which took some figuring out before the motors would respond.</li>
+<li><b>A stalled motor we didn't notice.</b> The motor was stalled, and the current alone shorted out many of our drivers before we realized what was happening.</li>
+<li><b>Current protection.</b> After the burnouts we learned how to add current protection so a stall can't take out another driver.</li>
+<li><b>E-stop on the battery.</b> We installed an emergency stop so we wouldn't accidentally short anything while rewiring.</li>
+</ul></li>
+<li><b>MVP structure</b>Working motor drivers and controls, with the camera and ESP-32 on separate power. Getting there took a few steps:
+<ul>
+<li><b>Overheating ESP-32.</b> A larger 5V power supply made the ESP overheat, so we switched to a 9V supply stepped down to the voltage we needed.</li>
+<li><b>First step-down: an Arduino.</b> We couldn't find a single buck converter at first, so we used an Arduino to step the voltage down.</li>
+<li><b>Elegoo MBV1 power module.</b> We later found one that converts the supply into both a 5V and a 3.3V rail. That let us power the ESP and the camera separately, which mattered because the ESP wouldn't host the website unless it was powered at 5V.</li>
+</ul></li>
+<li><b>Final structure and design choices</b><ul>
+<li>We fixed all of our powering issues by finding a 5 V power supply with enough current to run both ESP32 boards while hosting the website and streaming the camera.</li>
+<li>We decided not to step the voltage down to 3.3 V, because the website hosting became unreliable without 5 V.</li>
+<li>The 18 V battery powers the three DC motors through their motor drivers, and the brushless salt dispersal motor through a 30 A ESC rated for 18 V, whose control signal comes from GPIO23.</li>
+<li>The two ESP32 boards communicate over a UART connection using their TX and RX pins.</li>
+</ul></li>
+</ul>
+<h2>Motor power</h2><p>We considered several power options for the motors, including a small motorcycle battery, LiPo batteries, and a drill battery. We chose the drill battery because it was convenient and compact. After deciding to use this battery we made a socket to hold it. During testing, the robot began moving toward the edge of the table uncontrollably, this made us decide to add a power shutoff switch.</p><div class="ph wide">[ motor diagram with power, drivers and ESC ]</div><h2>ESP32 and camera power</h2><p>We tested several ways to power and connect the main ESP32 and ESP32-CAM. These included using RX2 and TX2, powering the camera from another Arduino, connecting the boards with a USB-C cable, and using a 9 V battery to power both. The 9 V battery didn’t have enough current to run the ESP, so the final setup uses a 5 V power bank instead.</p><p>The camera failed during development, and two ESP boards were damaged during testing. We also encountered faults involving the motor drivers, ESC, and motors.</p><h2>Salt dispersal motor</h2><p>For convenience, we chose an Avroto brushless motor and paired it with a 30 A ESC that can run on the 18 V battery. The ESC receives power from the battery, a control signal from GPIO23, and ground from the ESP. While waiting for the mechanical parts, we tested the motor and resolved several ESC issues.</p><p>When the mechanical parts arrived, we checked the available space and found that the assembly did not fit as expected. We made several adjustments and confirmed that the parts could be assembled. During a later motor test, an ESP failed. We initially suspected the earlier issue, but swapping components did not reveal the cause. We eventually traced the problem to the power supply unit and fixed it. After that repair, the system was ready for final assembly.</p><p>While testing the final assembly in PLA we encountered an issue. Because of the high speed of the motors, the friction between the counterset and the rotational spinner causes the PLA to melt. Ideally, the cold winter air and the higher melting temp of the ABS plastic, we hoped it wouldn't happen in the final. In order to ensure this we chose to give more clearance between the two parts. This put our motor at a higher risk of salt getting into it and corroding the parts. The tradeoff was worth it.</p><p>We also made a circuit diagram for the brushless motor and ESC connections. It shows the motor’s positive, negative, and VCC connections going to the ESC. The ESC’s positive and negative power leads connect to the battery. Its thin red wire is left unconnected, its thin black wire connects to ESP ground, and its thin white signal wire connects to GPIO23.</p><h2>Auger</h2><p>The auger pushes salt into the dispersal mechanism and needs a high-torque motor. We chose a DC motor to keep costs down and improve efficiency, since similar motors were already being used for robot locomotion. Because the auger only needs a single input speed, we drove it with the same type of motor driver as the locomotion motors.</p><p>We made a final full circuit diagram to bring the battery, kill switch, ESP boards, motor drivers, ESC, and motors together in one view.</p><h2>Circuit diagram</h2>
+<figure class="arch"><a href="images/circuit-diagram.png"><img src="images/circuit-diagram.png" width="1872" height="1238" alt="Circuit diagram. An 18V battery goes through an E-stop switch to the +18V rail. The main ESP-32 DevKit connects by UART to the ESP32-CAM and drives three BTS7960 IBT-2 motor drivers for the right motor, left motor and auger motor, plus a 30A ESC that runs the brushless salt dispersal motor." loading="lazy"></a><figcaption>Circuit diagram. Click the image to enlarge it.</figcaption></figure>
+<dialog id="zoom" aria-label="Circuit diagram, full size"><button type="button" id="zoomx">Close</button><img src="images/circuit-diagram.png" alt="Circuit diagram, full size"></dialog>
+<h2>Testing and final build</h2>
+<div class="grid"><div class="ph">[ testing photo ]</div><div class="ph">[ final wiring photo ]</div></div>
+</main>
+<footer><span>A-Salt Tanks</span><span>PIE final project / Fall 2026</span></footer>
+<script>
+(function(){
+  var d=document.getElementById("zoom"),a=document.querySelector(".arch a");
+  if(!d||!a||!d.showModal)return;
+  a.addEventListener("click",function(e){e.preventDefault();d.showModal();});
+  document.getElementById("zoomx").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d)d.close();});
+})();
+</script>
+</body></html>

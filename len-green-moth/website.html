@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC Butterfly Ornithopter</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f1f9ec;--ink:#24452f;--muted:#527360;--accent:#2f7d46;--wing:#8fce6a;--line:#a9d49a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Patrick Hand",cursive}
+h1,h2,h3{font-family:"Gochi Hand",cursive;line-height:1.15}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--wing)}
+a{color:var(--accent)}
+.page{display:none}.page.active{display:block}
+.wrap{max-width:880px;margin:0 auto;padding:48px 24px}
+h2{font-size:2.4rem;margin:0 0 24px}
+h3{margin:36px 0 8px;font-size:1.35rem}
+.hero{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:#101a3d;color:#fff}
+#bg{position:absolute;inset:0}
+#bg img,#bg video{width:100%;height:100%;object-fit:cover}
+.hero.has-media::after{content:"";position:absolute;inset:0;background:rgba(8,14,38,.45)}
+.title{position:relative;z-index:1;padding:24px}
+.title h1{font-size:clamp(2.4rem,7vw,5rem);margin:0}
+#slot{position:absolute;bottom:16px;left:16px;right:16px;z-index:1;border:2px dashed var(--wing);padding:10px;font-size:.9rem}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center}
+.ph{display:grid;place-items:center;min-height:220px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);padding:16px;text-align:center}
+.team .ph{width:100%;min-height:0;aspect-ratio:1;border-radius:50%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+tfoot td{font-weight:700}
+html{scroll-behavior:smooth}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--panel);color:var(--ink)}
+.hero.has-media::after{background:rgba(255,255,255,.65)}
+#slot{border-radius:20px 8px 18px 10px}
+#heart{position:relative;z-index:1;width:min(800px,100%);overflow:visible}
+.wing{animation:flap .3s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes flap{to{transform:scaleX(.35)}}
+h2{text-decoration:underline wavy var(--wing) 3px;text-underline-offset:10px;transform:rotate(-1deg)}
+nav a{font-size:1.15rem}
+.ph,table{background:var(--panel)}
+.ph{border-width:3px;border-radius:30px 12px 34px 14px}
+.team .ph{width:100%;border-radius:46% 54% 50% 50%}
+.card{perspective:900px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.inner{display:grid;transition:transform .7s;transform-style:preserve-3d}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);border-radius:24px 10px 28px 12px;padding:18px;background:var(--panel)}
+.back{transform:rotateY(180deg);display:grid;place-content:center}
+.card.flipped .inner{transform:rotateY(180deg)}
+.fade{opacity:0;translate:0 36px;transition:opacity .8s ease,translate .8s ease}
+.fade.seen{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;translate:none;transition:none}.wing{animation:none}.inner{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#/">Home</a>
+  <a href="#/design">Design</a>
+  <a href="#/process">Process</a>
+  <a href="#/budget">Budget</a>
+  <a href="#/learnings">Learnings</a>
+  <a href="#/docs">Docs</a>
+</nav>
+
+<main>
+<section class="page" id="home">
+  <div class="hero">
+    <div id="bg"></div>
+    <svg id="heart" viewBox="0 0 800 280" aria-hidden="true">
+      <defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="280"><path id="pen" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
+      <path id="trail" mask="url(#reveal)" fill="none" stroke="#2f7d46" stroke-width="3" stroke-dasharray="9 10" stroke-linecap="round" d="M20 190C120 280 280 270 400 230C300 170 250 120 270 70C295 20 375 25 400 80C425 25 505 20 530 70C550 120 500 170 400 230C520 275 660 230 760 120"/>
+      <g id="fly" stroke="#24452f" stroke-width="2.5">
+        <g class="wing"><path fill="#8fce6a" d="M0 0C-12-34-42-28-32-6C-28 2-12 2 0 0ZM0 2C-28 0-30 28-12 24C-4 21 0 10 0 2Z"/></g>
+        <g class="wing"><path fill="#8fce6a" d="M0 0C12-34 42-28 32-6C28 2 12 2 0 0ZM0 2C28 0 30 28 12 24C4 21 0 10 0 2Z"/></g>
+        <path fill="none" stroke-linecap="round" d="M0-8V16M0-8L-7-19M0-8L7-19"/>
+      </g>
+    </svg>
+    <div class="title">
+      <h1>Len Green Moth</h1>
+      <p>A remote-controlled ornithopter that flaps its way around. Scroll down to meet us!</p>
+    </div>
+    <div id="slot">Background animation goes here. Add butterfly.gif to the same folder as this page.</div>
+  </div>
+  <div class="wrap">
+    <h2>About the project</h2>
+    <p>Describe your goal, why you chose a butterfly, and what it can do.</p>
+    <div class="ph">Photo or video of the finished butterfly</div>
+    <h2 style="margin-top:56px">Meet the team (tap to flip cards)</h2>
+    <div class="team">
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Nuha</h3>Electrical</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Eric</h3>Mech & Software Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Zion</h3>Mech & Electrical Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Becca</h3>Mechanical</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Florence</h3>Software</span><span class="face back">A fun fact and what you worked on</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="design"><div class="wrap">
+  <h2>Design</h2>
+  <h3>System Architecture</h3> 
+  <img src="media/System_diagram.png" alt="System Diagram" style="max-width:400px">
+  <h3>Electrical</h3><p>The voltage required by each component.</p>
+  <img src="media/Electrical_diagram.png" alt="Electrical Diagram" style="max-width:400px">
+  <h3>Schematic</h3><p>Servos, MCU, battery, and wiring.</p>
+  <img src="media/Schematic.png" alt="Electrical Schematic (update it)" style="max-width:800px">
+  <h3>Software and control</h3><p>How the transmitter inputs control flapping and steering.</p>
+  <img src="media/Software_diagram.png" alt="Software diagram" style="max-width:700px">
+</div></section>
+
+<section class="page" id="process"><div class="wrap">
+  <h2>Process</h2>
+  <h3>Sprint 1: research and concepts</h3><p>What you studied, sketched, and decided.</p>
+  <div class="ph">Early sketches</div>
+  <h3>Sprint 2: first prototype</h3><p>What you built, tested, and changed.</p>
+  <div class="ph">Prototype photo</div>
+  <h3>Sprint 3: flight testing</h3><p>Test results and the fixes that followed.</p>
+  <div class="ph">Test flight video</div>
+</div></section>
+
+<section class="page" id="budget"><div class="wrap">
+  <h2>Budget</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Component Name</th><th>Unit Cost</th><th>Quantity</th><th>Description</th><th>Weight(g)</th><th>Order Link</th><th>Datasheet link</th></tr></thead>
+    <tbody>
+      <tr><td>Seeed Studio XIAO nRF52840 Sense (XIAO BLE Sense)</td><td>$15.90</td><td>1</td><td>Tiny microcontroller with Bluetooth and built-in charging/monitoring</td><td>2</td><td><a href="https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html">Seeed Store</a></td><td><a href="https://files.seeedstudio.com/Bazaar/product_pdf/102010469.pdf">PDF</a></td></tr>
+      <tr><td>Seeed Studio XIAO nRF52840 (XIAO BLE)</td><td>$26.99</td><td>1(=3ct)</td><td>Tiny microcontroller with Bluetooth and built-in charging</td><td>2</td><td><a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF52840-3PCS-p-5921.html">Seeed Store</a></td><td><a href="https://files.seeedstudio.com/Bazaar/product_pdf/102010469.pdf">PDF</a></td></tr>
+      <tr><td>SDS1601 Servo</td><td>$66.96</td><td>4</td><td>7.4-8.4V Servo</td><td>32</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>See Amazon listing</td></tr>
+      <tr><td>Carbon Fiber Rods 1mmx400mm</td><td>$23.67</td><td>3 (=30ct)</td><td>Thin carbon fiber rods for internal wing support</td><td>9.979</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Carbon Fiber Rods 1.5mmx400mm</td><td>35.56</td><td>4 (=40ct)</td><td>Thicker carbon fiber rods for external wing frame</td><td>19.95</td><td><a href="https://www.amazon.com/dp/B0DGF27SK2?lv=shuf&crid=F0UYUA54WHXQ&keywords=carbon%2Bfiber%2Brods&sprefix=carbon%2Bfiber%2Brods%2Caps%2C166&dib_tag=se&dib=eyJ2IjoiMSJ9.v_39xJ0CVhChkb0r1QtpcMoIty5831zL_UHG1Vh2TuOS5GkwAx-4YAVBuFMAlJfZG_RUzIsAYVeb1-L4A-EgjkbzQDI260AHBS3ooU5SDrkLTkI6oVdUDdlWa1Kgc4xYOu7JtqwXEg7ytC7y63MofIqveBfducMMS_5ifRn4W0Rj1ef5iH64-n3a4MWeGjsshxJ5--nkDu2dfbkD_yO6k8aHyWd1-iRkjRHSG68c_Q0.HnGlQKtdT5Ye6UCfwcVYEQbgQF8DpHxeJldQcqwUTMo&qid=1792766780&sr=8-3&channelId=500&plpRedirect=mhFallback&th=1">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>5V buck converter</td><td>$9.23</td><td>1 (=5ct)</td><td>Breakout board for a buck converter with 98% efficiency</td><td>2.39</td><td><a href="https://www.amazon.com/dp/B0F1WB3LJ5?lv=shuf&linkCode=sl2&ascsubtag=srctok-6a8b630f39668be7&btn_type=ss&linkId=41349ca360514d8c46ca5429d2f7f67e&th=1&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6a8b630f39668be7&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td><a href="https://www.example.com">Visit Example</a></td></tr>
+      <tr><td>Reciever chip & antenna</td><td>$25.47</td><td>1</td><td>EP1 RX Nano Long Range Receiver</td><td>9</td><td><a href="https://a.co/d/0ceJogPh">Amazon</a></td><td><a href="https://www.happymodel.cn/index.php/2021/04/10/happymodel-2-4g-expresslrs-elrs-nano-series-receiver-module-pp-rx-ep1-rx-ep2-rx/">Happy Model</a></a></td></tr>
+      <tr><td>Superglue</td><td>$5.95</td><td>1</td><td>3</td><td>glue for wings</td><td><a href="https://www.amazon.com/dp/B0DYJPW9GK?lv=shuf&linkCode=sl2&crid=37B90K4CBMB3W&keywords=superglue%2Bca&sprefix=superglue%2Bc%2Caps%2C182&gaOptInStatus=true&language=en_US&qid=1791914755&ascsubtag=srctok-6b01d385a9f0d53c&btn_type=ss&linkId=a41a8a595b9025dc77ad849f9625a517&th=1&dib_tag=se&tag=maximaginatio-20&dib=eyJ2IjoiMSJ9.P18vSyYLHVY-kX9Wxv-efNdEjtCxcXHGStzoUJvWTKBJ-7DklaBF_zBOelT72lmBlXTp4w4EC9j70yO-kTTqdE2VfO8qjroCdz91CQ74hFXC68eWhALKrKyTnKSF4wjH-T5W9irm1lHqzhv-5mYEWLhZrO1nCOWygUcmvDO9PpYtcwG0CS1mKtU8Qa6WWOeCO2exaFBEeinAsOo8kHZqkYxLn-IZVA_Z3JkPD2IL2bk.VqPeTtvJnqYK9sDoTmwVKV4xcrdDp2bjMQJNMMXBu_s&sr=8-3&btn_ref=srctok-6b01d385a9f0d53c&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Load cell 5kg</td><td>$3.95</td><td>1</td><td>N/A</td><td>For lift test stand</td><td><a href="https://www.adafruit.com/product/4541">Adafruit</a></td><td>Datasheet</td></tr>
+      <tr><td>ADC converter</td><td>$5.95</td><td>1</td><td>N/A</td><td>For lift test stand</td><td><a href="https://www.adafruit.com/product/4538">Adafruit</a></td><td>Datasheet</td></tr>
+      <tr><td>LiPo Balance Charger</td><td>$15.93</td><td>1</td><td>N/A</td><td>For charging battery pack</td><td><a href="https://www.amazon.com/dp/B0H4LC2J37?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>3 Pin JST Connector</td><td>$8.17</td><td>1(=10ct)</td><td>N/A</td><td>Connector for charging batteries</td><td><a href="https://www.amazon.com/dp/B0DLMS2CCB?ref_=ppx_hzod_title_dt_b_fed_asin_title_0_0">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Battery</td><td>$71.97</td><td>3(=15ct)</td><td>11</td><td>3.7V 220mAh 45C 1S LiPo Battery Pack</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>PTK 7462 Servo</td><td>$31.54</td><td>2</td><td>13</td><td>Weaker Substitute 7.4-8.4V Servo</td><td><a href="https://www.amazon.com/dp/B0FT2FY79Z?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>See Amazon listing</td></tr>
+      <tr><td>PTK 7465 Servo</td><td>$35.54</td><td>2</td><td>13</td><td>Substitute 7.4-8.4V Servo</td><td><a href="https://www.amazon.com/dp/B0FT29WKM8?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>See Amazon Listing</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="6">Total</td><td>$0.00</td></tr></tfoot>
+  </table></div>
+</div></section>
+
+<section class="page" id="learnings"><div class="wrap">
+  <h2>Learnings</h2>
+  <h3>What worked</h3><p>Add your successes.</p>
+  <h3>What was hard</h3><p>Add challenges, such as weight, lift, or linkage problems.</p>
+  <h3>What we would do next</h3><p>Add future improvements.</p>
+</div></section>
+
+<section class="page" id="docs"><div class="wrap">
+  <h2>Docs</h2>
+  <p>Replace each # with a link to your file.</p>
+  <ul>
+    <li><a href="#">CAD files</a></li>
+    <li><a href="#">Code repository</a></li>
+    <li><a href="#">Wiring diagram</a></li>
+    <li><a href="#">Bill of materials</a></li>
+  </ul>
+</div></section>
+</main>
+
+<script>
+// Change this to your file name. Works with .gif, .mp4 or .webm
+const BACKGROUND = "butterfly.gif";
+
+const isVideo = /\.(mp4|webm)$/i.test(BACKGROUND);
+const media = document.createElement(isVideo ? "video" : "img");
+if (isVideo) { media.autoplay = media.loop = media.muted = media.playsInline = true; }
+else media.alt = "";
+media.addEventListener(isVideo ? "loadeddata" : "load", () => {
+  document.querySelector(".hero").classList.add("has-media");
+  document.getElementById("slot").remove();
+});
+media.src = BACKGROUND;
+document.getElementById("bg").appendChild(media);
+
+const trail = document.getElementById("trail"), pen = document.getElementById("pen"), fly = document.getElementById("fly");
+const len = trail.getTotalLength();
+pen.setAttribute("d", trail.getAttribute("d"));
+pen.style.strokeDasharray = len + " " + len;
+function draw(t) {
+  const d = len * t, p = trail.getPointAtLength(d);
+  pen.style.strokeDashoffset = len - d;
+  fly.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${Math.sin(t * 25) * 15})`);
+}
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(1);
+else requestAnimationFrame(function tick(now) {
+  draw(Math.min((now % 10000) / 8000, 1)); // 8s flight, 2s pause
+  requestAnimationFrame(tick);
+});
+
+const watcher = new IntersectionObserver(items => items.forEach(i => i.target.classList.toggle("seen", i.isIntersecting)), { rootMargin: "-60px 0px -20px 0px" });
+document.querySelectorAll(".wrap > *").forEach(el => { el.classList.add("fade"); watcher.observe(el); });
+
+document.querySelectorAll(".card").forEach(c => c.onclick = () => c.setAttribute("aria-pressed", c.classList.toggle("flipped")));
+
+function route() {
+  const name = location.hash.replace(/^#\/?/, "");
+  const page = document.querySelector('.page[id="' + name + '"]') || document.getElementById("home");
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p === page));
+  document.querySelectorAll("nav a").forEach(a => {
+    const on = a.getAttribute("href") === (page.id === "home" ? "#/" : "#/" + page.id);
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  scrollTo(0, 0);
+}
+document.querySelectorAll('#docs a[href="#"]').forEach(a => a.onclick = e => e.preventDefault());
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

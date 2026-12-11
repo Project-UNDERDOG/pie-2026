@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matcha Whisk · FiveGirls · Olin PIE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f7ec;
+      color: #1e3629;
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+
+    header, main, footer {
+      max-width: 1240px;
+      margin: auto;
+      padding: 0 5%;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      min-height: 83px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #bbc6ad;
+    }
+
+    header strong {
+      font: 600 25px Georgia, serif;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    nav a {
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid #8c4935;
+      outline-offset: 4px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 7%;
+      align-items: center;
+      padding: 65px 0;
+    }
+
+    .meta {
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.04;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: clamp(66px, 8vw, 115px);
+      letter-spacing: -0.075em;
+    }
+
+    h2 {
+      margin: 14px 0 30px;
+      font-size: clamp(38px, 5vw, 64px);
+      letter-spacing: -0.05em;
+    }
+
+    h3 {
+      margin: 0 0 13px;
+      font-size: 30px;
+    }
+
+    .hero p {
+      max-width: 440px;
+    }
+
+    .button, button {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 24px;
+      background: #244530;
+      color: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button {
+      margin-top: 16px;
+    }
+
+    .visual {
+      padding: 30px 20px 18px;
+      border-radius: 120px 120px 5px 5px;
+      background: #dbe5bd;
+      text-align: center;
+    }
+
+    .visual svg {
+      display: block;
+      width: 100%;
+    }
+
+    .visual button {
+      font-size: 15px;
+    }
+
+    .visual button:disabled {
+      opacity: 0.75;
+      cursor: default;
+    }
+
+    .visual p {
+      margin: 9px auto 0;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 46px 0;
+      border-top: 1px solid #b8c4aa;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .cols p {
+      margin: 0;
+    }
+
+    .code {
+      max-width: 760px;
+    }
+
+    .design-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+      scroll-margin-top: 20px;
+    }
+
+    .design-tabs button {
+      border: 1px solid #72846d;
+      background: transparent;
+      color: #244530;
+    }
+
+    .design-tabs button[aria-selected="true"] {
+      background: #244530;
+      color: white;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 0.65rem;
+      border-bottom: 1px solid #bbc6ad;
+      text-align: left;
+    }
+
+    thead, tfoot {
+      background: #dbe5bd;
+    }
+
+    th:last-child, td:last-child {
+      text-align: right;
+    }
+
+    footer {
+      padding-top: 22px;
+      padding-bottom: 28px;
+      border-top: 1px solid #b8c4aa;
+      font-size: 14px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .running #beam {
+      animation: lift 5s linear;
+    }
+
+    .running #head {
+      animation: whisk 5s linear;
+    }
+
+    @keyframes lift {
+      0%, 100% { transform: translateY(0); }
+      20%, 75% { transform: translateY(48px); }
+    }
+
+    @keyframes whisk {
+      0%, 20%, 75%, 100% { transform: translateX(0); }
+      30%, 50%, 70% { transform: translateX(30px); }
+      40%, 60% { transform: translateX(-30px); }
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        gap: 8px 12px;
+        font-size: 15px;
+      }
+
+      .hero, .cols {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero {
+        padding: 35px 0;
+      }
+
+      .visual {
+        border-radius: 70px 70px 4px 4px;
+      }
+
+      .section {
+        padding: 30px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .running #beam, .running #head {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <strong>Matcha Whisk</strong>
+
+    <nav aria-label="Main navigation">
+      <a href="#architecture">System Architecture</a>
+      <a href="#electrical">Electrical Design</a>
+      <a href="#mechanism">Mechanisms</a>
+      <a href="#software">Software</a>
+      <a href="#budget">Bill of Materials</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Project introduction and animated whisk -->
+    <section class="hero">
+      <div>
+        <span class="meta">Olin College · Principles of Integrated Engineering</span>
+        <h1>Matcha,<br>by machine.</h1>
+
+        <p>
+          Whisking matcha by hand takes a fast back-and-forth motion.
+          We built a belt-driven arm to recreate that stroke, with two
+          lead screws to lower the whisk into the bowl.
+        </p>
+
+        <p><strong>FiveGirls</strong> · Zara, Hai, Nerissa, Ameya, and Katelyn</p>
+
+        <a class="button" href="#architecture">Explore the build</a>
+      </div>
+
+      <div class="visual" id="demo">
+        <svg viewBox="0 0 500 330" role="img"
+             aria-label="Front view of the matcha machine. Two vertical screws lift a beam carrying a bamboo whisk over a bowl.">
+          <g stroke="#304636" stroke-width="5" fill="none">
+            <path d="M51 299H449M83 286V37H417V286"/>
+            <path d="M99 45V271M401 45V271"
+                  stroke="#74846b" stroke-dasharray="2 3"/>
+
+            <g fill="#38513e">
+              <rect x="63" y="269" width="39" height="30" rx="3"/>
+              <rect x="397" y="269" width="39" height="30" rx="3"/>
+            </g>
+
+            <g id="beam">
+              <rect x="71" y="75" width="358" height="44" rx="7" fill="#a8ba96"/>
+              <rect x="90" y="89" width="320" height="15" rx="7" fill="#415744"/>
+
+              <g id="head">
+                <rect x="231" y="71" width="38" height="54" rx="5" fill="#8c4935"/>
+                <path d="M250 125v28" stroke="#977343" stroke-width="12"/>
+                <path d="M246 151q-21 63 4 66q25-3 4-66M249 151q-9 60 1 65q10-5 1-65"
+                      stroke="#886d42" stroke-width="3"/>
+              </g>
+            </g>
+
+            <path d="M179 238Q193 297 249 298Q305 297 321 238Z" fill="#e5b29b"/>
+            <path d="M182 239Q248 254 318 239"/>
+          </g>
+        </svg>
+
+        <button type="button" id="play">Run whisk cycle</button>
+        <p id="status" aria-live="polite">Gantry motion study · front view</p>
+      </div>
+    </section>
+
+    <!-- System overview -->
+    <section class="section" id="architecture">
+      <h2>System Architecture</h2>
+
+      <p>
+        Our machine dispenses matcha powder and water into a bowl, then moves
+        a whisk through the mixture. Each motion connects three parts of the design.
+      </p>
+
+      <div class="cols">
+        <article>
+          <h3>Mechanical</h3>
+          <p>
+            A sliding gate releases powder, and a valve controls water flow.
+            Two lead screws raise and lower the whisk while a belt moves it
+            across the bowl.
+          </p>
+        </article>
+
+        <article>
+          <h3>Electrical</h3>
+          <p>
+            An Arduino Uno R4 WiFi controls three stepper motors through two
+            stacked motor shields. The lower shield drives the two lift motors,
+            and the upper shield drives the belt motor. The Arduino also signals
+            the powder servo and the water valve’s power switch.
+          </p>
+        </article>
+
+        <article>
+          <h3>Software</h3>
+          <p>
+            The whisking sketch coordinates both lift motors, then commands the
+            belt motor to repeat the whisking stroke. Separate dispenser tests
+            set the powder gate position and time how long the water valve
+            stays open.
+          </p>
+        </article>
+      </div>
+
+      <a class="button" href="system-diagrams.pdf" target="_blank" rel="noopener">
+        View all three system diagrams (PDF)
+      </a>
+    </section>
+
+    <!-- Design tabs -->
+    <div class="section">
+      <div class="design-tabs" id="design-tabs" role="tablist"
+           aria-label="Design details" hidden>
+        <button type="button" role="tab" id="tab-electrical"
+                aria-controls="electrical" aria-selected="true">
+          Electrical Design
+        </button>
+        <button type="button" role="tab" id="tab-mechanism"
+                aria-controls="mechanism" aria-selected="false" tabindex="-1">
+          Mechanisms
+        </button>
+        <button type="button" role="tab" id="tab-software"
+                aria-controls="software" aria-selected="false" tabindex="-1">
+          Software
+        </button>
+      </div>
+
+      <section id="electrical">
+        <span class="meta">Electrical design</span>
+        <h2>One Arduino, three motors.</h2>
+
+        <div class="cols">
+          <article>
+            <h3>Power</h3>
+            <p>
+              USB supplies 5 V to the Arduino Uno R4 WiFi. A separate
+              12 V DC supply feeds the motor power terminals on both shields.
+              Each shield switches current through the motor coils to turn
+              the shafts.
+            </p>
+          </article>
+
+          <article>
+            <h3>Whisk motion</h3>
+            <p>
+              The Arduino uses I²C addresses to select a shield. The lower
+              shield (0x60) drives the two Z motors that lift opposite ends
+              of the beam. The upper shield (0x61) drives the X motor that
+              moves the whisk across the bowl.
+            </p>
+          </article>
+
+          <article>
+            <h3>Dispensing</h3>
+            <p>
+              Pin D9 sends position commands to the powder gate servo.
+              Pin D8 sends an on/off signal to the water valve’s power switch.
+              The switch carries the current that opens the valve.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mechanism">
+        <span class="meta">Mechanical design</span>
+        <h2>From powder to whisk.</h2>
+
+        <div class="cols">
+          <article>
+            <h3>Dose the powder</h3>
+            <p>
+              A servo turns a pinion gear. The gear slides a rack to open
+              and close the powder gate above the bowl.
+            </p>
+          </article>
+
+          <article>
+            <h3>Add the water</h3>
+            <p>
+              A solenoid valve controls water flow. The dispenser test uses
+              the time the valve stays open to control the dose.
+            </p>
+          </article>
+
+          <article>
+            <h3>Work the whisk</h3>
+            <p>
+              Two Z motors move opposite ends of the beam. Once the whisk
+              reaches the bowl, one X motor pulls it from side to side
+              along a belt.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="software">
+        <span class="meta">Software architecture</span>
+        <h2>Inside a whisking cycle.</h2>
+
+        <div class="code">
+          <p>
+            The stacked-shield sketch alternates single steps between the two
+            lift motors to lower the whisk. The belt motor then moves 150 steps
+            forward and 150 back, repeating the stroke 20 times. The lift
+            reverses, raises the whisk, and waits five seconds before the
+            cycle starts again.
+          </p>
+
+          <p>
+            The repository also includes separate dispenser tests for opening
+            the powder gate and timing the water valve.
+          </p>
+
+          <a href="https://github.com/olincollege/PIE-Matcha-Whisk">
+            Explore the Arduino sketches on GitHub
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bill of materials -->
+    <section class="section" id="budget">
+      <h2>Bill of Materials</h2>
+
+      <p>
+        Our team budget records $241.04 in ordered parts. The table uses
+        the line totals in our budget sheet. A dash means the team left
+        the cell blank.
+      </p>
+
+      <div class="table-wrap">
+        <table aria-label="FiveGirls project budget in US dollars">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Qty.</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Status</th>
+              <th scope="col">Line total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>½-inch solenoid valve</td><td>1</td><td>$55.96</td><td>Ordered</td><td>$55.96</td></tr>
+            <tr><td>Lead screw</td><td>2</td><td>$14.99</td><td>Ordered</td><td>$14.99</td></tr>
+            <tr><td>Matcha powder</td><td>1</td><td>$10.99</td><td>Not yet ordered</td><td>—</td></tr>
+            <tr><td>Stepper motor</td><td>3</td><td>$14.00</td><td>Ordered</td><td>$42.00</td></tr>
+            <tr><td>½-inch tubing</td><td>1</td><td>$16.99</td><td>Ordered</td><td>$16.99</td></tr>
+            <tr><td>¼-inch tubing</td><td>1</td><td>—</td><td>Ordered</td><td>$9.99</td></tr>
+            <tr><td>Bowl</td><td>1</td><td>$13.99</td><td>Ordered</td><td>$13.99</td></tr>
+            <tr><td>Water tank fitting</td><td>1</td><td>$27.96</td><td>Not yet ordered</td><td>—</td></tr>
+            <tr><td>Water tank</td><td>1</td><td>$8.99</td><td>Ordered</td><td>$8.99</td></tr>
+            <tr><td>Motor shield</td><td>2</td><td>$19.95</td><td>Ordered</td><td>$39.90</td></tr>
+            <tr><td>½-to-¼-inch valve adapter</td><td>1</td><td>$9.99</td><td>Ordered</td><td>$9.99</td></tr>
+            <tr><td>Valve connection</td><td>2</td><td>$8.04</td><td>Ordered</td><td>$16.08</td></tr>
+            <tr><td>Motor driver</td><td>1</td><td>$6.89</td><td>Returned</td><td>—</td></tr>
+            <tr><td>Transistor</td><td>1</td><td>$2.17</td><td>Ordered</td><td>$2.17</td></tr>
+            <tr><td>Acrylic (tentative)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Food-safe epoxy resin</td><td>1</td><td>$9.99</td><td>Ordered</td><td>$9.99</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="4">Recorded total</th>
+              <td>$241.04</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Matcha Whisk · FiveGirls · Olin College of Engineering · 2026
+  </footer>
+
+  <script>
+    // Whisk animation
+    const demo = document.getElementById("demo");
+    const playButton = document.getElementById("play");
+    const statusText = document.getElementById("status");
+
+    playButton.addEventListener("click", () => {
+      playButton.disabled = true;
+      demo.classList.add("running");
+      statusText.textContent = "Lowering the whisk";
+
+      setTimeout(() => {
+        statusText.textContent = "Whisking side to side";
+      }, 1000);
+
+      setTimeout(() => {
+        statusText.textContent = "Raising the whisk";
+      }, 3750);
+
+      setTimeout(() => {
+        demo.classList.remove("running");
+        statusText.textContent = "Cycle complete";
+        playButton.disabled = false;
+      }, 5000);
+    });
+
+    // Design tabs
+    const tabBar = document.getElementById("design-tabs");
+    const tabs = Array.from(tabBar.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab =>
+      document.getElementById(tab.getAttribute("aria-controls"))
+    );
+
+    function selectTab(index) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+    }
+
+    function showTabFromAddress() {
+      const index = panels.findIndex(panel => "#" + panel.id === location.hash);
+
+      if (index !== -1) {
+        selectTab(index);
+        tabBar.scrollIntoView({ block: "start" });
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+
+      tab.addEventListener("click", () => {
+        selectTab(index);
+        history.replaceState(null, "", "#" + panel.id);
+      });
+
+      tab.addEventListener("keydown", event => {
+        const destinations = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+
+        if (!(event.key in destinations)) return;
+
+        event.preventDefault();
+        const nextTab = tabs[destinations[event.key]];
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
+
+    // The top navigation can open a tab even when its panel is hidden.
+    document.querySelector("header nav").addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const index = panels.findIndex(panel => "#" + panel.id === link.hash);
+      if (index === -1) return;
+
+      event.preventDefault();
+
+      if (location.hash !== link.hash) {
+        history.pushState(null, "", link.hash);
+      }
+
+      showTabFromAddress();
+      tabs[index].focus({ preventScroll: true });
+    });
+
+    selectTab(0);
+    tabBar.hidden = false;
+    showTabFromAddress();
+
+    window.addEventListener("hashchange", showTabFromAddress);
+  </script>
+</body>
+</html>
