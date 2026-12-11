@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-Salt Tanks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">A-<span>SALT</span> TANKS</a>
+<a class="l on" href="index.html">Home</a><a class="l" href="team.html">Team</a><a class="l" href="budget.html">Budget</a><a class="l" href="timeline.html">Timeline</a><a class="l" href="software.html">Software</a><a class="l" href="electrical.html">Electrical</a><a class="l" href="mechanical.html">Mechanical</a><a class="l" href="appendix.html">Appendix</a></header>
+<main>
+<section class="hero">
+<h1>A-Salt Tanks</h1>
+<p class="lead">A remote-controlled, tank-treaded robot that <mark>spreads salt on roads and walkways</mark>, so no one has to ride a salt truck or salt by hand. Its modular design lets it take on other jobs too.</p>
+<p class="byline">Made by Christina Salazar, Serene Luo, Charlie Backus, Ian Pieper and Lex Gerlack for our PIE final project, Fall 2026.</p>
+<div class="btns"><a class="btn p" href="#why">Why we built it</a><a class="btn" href="team.html">Meet the team</a></div>
+<div class="ph wide">[ Photo or video of the final tank ]</div>
+<div class="stripe"></div>
+</section>
+
+<section class="split" id="why">
+<h2>Why we built it</h2>
+<div>
+<p class="lead">Salting is a job that puts people at risk. A salt truck means a driver out on the road in the worst weather, and salting walkways by hand is slow, repetitive work.</p>
+<dl class="why">
+<div><dt>No driver in the storm</dt><dd>A robot goes out instead of a person in a salt truck.</dd></div>
+<div><dt>No hand salting</dt><dd>Nobody has to walk the route spreading salt.</dd></div>
+<div><dt>Robots in teams</dt><dd>Multiple robots cover more area while communicating with each other.</dd></div>
+<div><dt>Swap the module</dt><dd>The same robot can be repurposed for other jobs like street cleaning or seed dispersal.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="split">
+<h2>What it does</h2>
+<div>
+<p>You drive it with no wires, from a control page the robot hosts itself on an ESP-32. A camera streams what it sees to that page, and an onboard dispenser drops salt as the tank-tread chassis rolls along.</p>
+<p>Our goal is two working robots, each with a salt dispenser and manual vehicle controls, that prove communication between multiple robots is possible.</p>
+</div>
+</section>
+
+<section class="split" id="system">
+<h2>How it fits together</h2>
+<div>
+<p>The user drives from the keyboard. Commands go to a website hosted on the camera ESP-32, which passes them to the main ESP-32. That board runs the motor drivers for the tracks and the auger, and the speed controller for the salt dispersal motor. The camera feed goes back the other way to the user's display. Power is split: 5V through a converter for the ESP-32 boards, and 18V for the motors.</p>
+<figure class="arch"><a href="images/system-architecture.png"><img src="images/system-architecture.png" width="910" height="492" alt="System architecture diagram. In the controller, the user's keyboard inputs become control directions on a website hosted on the camera ESP-32, which sends them to the main ESP-32 in Robot One. The main ESP-32 drives the right, left and auger motor drivers and a 30A ESC, which run the right, left and auger DC motors and the salt dispersal brushless motor. The track motors produce track actuation and the auger and brushless motor produce salt dispersal. A 5V power supply powers both ESP-32 boards, and an 18V power supply powers the motor drivers and ESC. The camera ESP-32 sends a live camera feed back to the user's display."></a><figcaption>System architecture for Robot One. Click the image to enlarge it.</figcaption></figure>
+<dialog id="zoom" aria-label="System architecture, full size"><button type="button" id="zoomx">Close</button><img src="images/system-architecture.png" alt="System architecture diagram, full size" style="width:min(910px,94vw);min-width:min(910px,94vw)"></dialog>
+</div>
+</section>
+
+<section class="split">
+<h2>The rest of the site</h2>
+<nav class="toc" aria-label="Site pages">
+<a href="team.html"><b>The Team</b><span>Who we are, how we organized, and team bonding.</span></a>
+<a href="budget.html"><b>Budget</b><span>Where the money went.</span></a>
+<a href="timeline.html"><b>Timeline</b><span>Three phases from goals to finished site.</span></a>
+<a href="software.html"><b>Software</b><span>Testing, MVP and final design.</span></a>
+<a href="electrical.html"><b>Electrical</b><span>Circuits, testing, final design.</span></a>
+<a href="mechanical.html"><b>Mechanical</b><span>CAD, drivable rig, final build.</span></a>
+<a href="appendix.html"><b>Appendix</b><span>CAD files and extras.</span></a>
+</nav>
+</section>
+</main>
+<footer><span>A-Salt Tanks</span><span>PIE final project / Fall 2026</span></footer>
+<script>
+(function(){
+  var d=document.getElementById("zoom"),a=document.querySelector(".arch a");
+  if(!d||!a||!d.showModal)return;
+  a.addEventListener("click",function(e){e.preventDefault();d.showModal();});
+  document.getElementById("zoomx").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d)d.close();});
+})();
+</script>
+</body></html>
