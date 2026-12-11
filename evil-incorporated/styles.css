@@ -1,0 +1,565 @@
+/* Evil Incorporated — styled after the FUN Machine dashboard (tools/dashboard/machine.html).
+   All colours live in :root, so a later restyle starts here. */
+
+:root {
+  --bg: #101318;        /* page background */
+  --panel: #191d24;     /* cards and header */
+  --panel2: #20252e;    /* table header, raised elements */
+  --line: #313845;      /* thin borders */
+  --text: #e8eaee;
+  --dim: #8b93a1;       /* secondary text and labels */
+  --accent: #ff4d5a;    /* Evil Inc. red (from the big red button) */
+  --blue: #5b9bff;
+  --good: #46c37b;
+  --warn: #f0b429;
+  --bad: #ff6b6b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brushed steel used by every plate: the title, the button rail and the sections */
+  --steel:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(0, 0, 0, 0.04) 1px 2px, transparent 2px 4px),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%),
+    linear-gradient(180deg, #d3d7de 0%, #a4aab3 50%, #b9bec6 100%);
+
+  /* Calmer steel for the section panels: finer grain, gentler sheen and shading,
+     so long pages of text sit on a quieter surface. */
+  --steel-soft:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.02) 1px 2px, transparent 2px 4px),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 60%),
+    linear-gradient(180deg, #cfd3d9 0%, #b3b8c0 50%, #c0c5cc 100%);
+
+  /* Drafting paper: off-white with a light blue grid (heavier every 5 squares),
+     faint pencil-blue drafting linework, uneven tone, fibres and grain.
+     All of it is drawn by code (CSS gradients and inline SVG), not image files. */
+  --paper-line: rgba(64, 120, 200, 0.13);
+  --paper-major: rgba(64, 120, 200, 0.28);
+  --paper-drawing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%0A%3Cg fill='none' stroke='%233f78c8' stroke-width='1' stroke-opacity='0.3' stroke-linecap='round'%3E%0A  %3Ccircle cx='230' cy='250' r='140'/%3E%0A  %3Ccircle cx='230' cy='250' r='88' stroke-dasharray='10 6'/%3E%0A  %3Cpath d='M60 250 H400 M230 80 V420' stroke-dasharray='22 5 3 5'/%3E%0A  %3Cpath d='M230 250 L329 151'/%3E%0A  %3Cpath d='M610 90 A390 390 0 0 1 1120 430'/%3E%0A  %3Cpath d='M640 130 A340 340 0 0 1 1080 440' stroke-opacity='0.18'/%3E%0A  %3Ccircle cx='1200' cy='150' r='46'/%3E%0A  %3Ccircle cx='1200' cy='150' r='9'/%3E%0A  %3Cpath d='M1130 150 H1270 M1200 80 V220' stroke-dasharray='14 4 2 4'/%3E%0A  %3Cpath d='M90 860 C310 660, 540 990, 790 850 S1060 700, 1180 820'/%3E%0A  %3Cpath d='M60 960 L560 560' stroke-opacity='0.18'/%3E%0A  %3Cpath d='M420 940 L940 940' stroke-opacity='0.18'/%3E%0A  %3Cpath d='M760 740 V790 M1160 740 V790 M760 770 H1160 M760 770 l10 -4 m-10 4 l10 4 M1160 770 l-10 -4 m10 4 l-10 4'/%3E%0A  %3Crect x='860' y='560' width='180' height='110' stroke-dasharray='6 5'/%3E%0A  %3Cpath d='M860 560 L1040 670 M1040 560 L860 670' stroke-opacity='0.18'/%3E%0A  %3Cpath d='M480 420 Q560 330 680 400 T880 380'/%3E%0A%3C/g%3E%3C/svg%3E");
+  --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%0A%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%0A%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.38 0 0 0 0 0.44 0 0 0 0.22 -0.06'/%3E%3C/filter%3E%0A%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --paper-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%0A%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.45' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%0A%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.52 0 0 0 0 0.56 0 0 0 0.7 -0.32'/%3E%3C/filter%3E%0A%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --board:
+    var(--paper-drawing) 40px 60px / 1400px 1000px,
+    var(--paper-mottle),
+    var(--paper-fibres),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.47 0 0 0 0 0.52 0 0 0 0.9 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(var(--paper-major) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, var(--paper-major) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, var(--paper-line) 1px, transparent 1px) 0 0 / 20px 20px,
+    #f5f6f2;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font: 16px/1.6 system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--board);
+}
+
+/* Title bar: scrolls away with the page */
+.title-bar {
+  padding: 1.2rem 1rem 0.9rem;
+  text-align: center;
+}
+
+/* Header: sticky bar with the buttons and LED strip. Nothing in it changes size
+   or moves sideways while scrolling. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /* a brushed steel rail, the same metal as the title plate */
+  background: var(--steel);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid #0b0d10;
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.35);            /* the rail casts a shadow on the paper below */
+  padding: 0.9rem 1rem 0.8rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Title: an embossed brushed-metal nameplate with a screw in each corner and a
+   red power LED, like a maker's plate riveted to a machine. */
+.site-title {
+  --screw: 11px;   /* how far each screw sits from the corners */
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  padding: 0.75rem 2.4rem 0.7rem;
+  border-radius: 6px;
+  background:
+    /* four domed screws */
+    radial-gradient(circle 4px at var(--screw) var(--screw), #f1f3f6 0 1px, #9ba1aa 2.5px, #4b5059 3.5px, transparent 4px),
+    radial-gradient(circle 4px at calc(100% - var(--screw)) var(--screw), #f1f3f6 0 1px, #9ba1aa 2.5px, #4b5059 3.5px, transparent 4px),
+    radial-gradient(circle 4px at var(--screw) calc(100% - var(--screw)), #f1f3f6 0 1px, #9ba1aa 2.5px, #4b5059 3.5px, transparent 4px),
+    radial-gradient(circle 4px at calc(100% - var(--screw)) calc(100% - var(--screw)), #f1f3f6 0 1px, #9ba1aa 2.5px, #4b5059 3.5px, transparent 4px),
+    /* brushed steel (see --steel at the top) */
+    var(--steel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),   /* bevel: light top edge */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),        /* bevel: dark bottom edge */
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 0 0 1px #0b0d10,                         /* where it meets the panel */
+    0 4px 12px rgba(0, 0, 0, 0.55);            /* it sits slightly proud of the panel */
+}
+
+/* Lettering pressed into the metal: dark face, light edge below, dark edge above. */
+.title-name,
+.title-sub {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.title-name {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #4d535d;
+}
+
+.title-name::before {
+  content: "";
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-right: 0.45em;
+  vertical-align: 0.2em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffc1c5, var(--accent) 55%, #8f1d26);
+  box-shadow:
+    0 0 0 2px #6b717b,                                            /* bezel in the plate */
+    0 0 8px 3px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.title-sub {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #5d636d;
+}
+
+/* Small copy of the title at the left of the sticky bar. It fades in once the
+   big title has scrolled away (body.compact), and stays hidden when the window
+   is too narrow for it to fit beside the buttons (body.no-room); both set by leds.js. */
+.mini-title {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translate(-6px, -50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.mini-title {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mini-title .title-name {
+  font-size: 0.9rem;
+}
+
+.mini-title .title-sub {
+  margin-top: 0.1rem;
+  font-size: 0.58rem;
+}
+
+body.compact .mini-title {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+body.no-room .mini-title {
+  opacity: 0;
+}
+
+/* Buttons and LED strip: the strip is exactly as wide as the row of buttons */
+.header-main {
+  width: fit-content;
+  max-width: min(1000px, 100%);
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0;
+}
+
+/* Nav: arcade buttons in faint tints of their colour (--btn); the one for the
+   section you're reading (class "current", set by leds.js) glows brighter. */
+header nav li:nth-child(7n+1) a { --btn: #ff2a2a; }   /* red, from the machine's lamps */
+header nav li:nth-child(7n+2) a { --btn: #2ee06a; }   /* green, from the machine's lamps */
+header nav li:nth-child(7n+3) a { --btn: #3d8bff; }
+header nav li:nth-child(7n+4) a { --btn: #ffc21a; }
+header nav li:nth-child(7n+5) a { --btn: #ff3df0; }
+header nav li:nth-child(7n+6) a { --btn: #22d3ee; }
+header nav li:nth-child(7n+7) a { --btn: #ff7a1a; }
+
+/* How much colour shows in a button's rim and glow. Registered so it can fade smoothly. */
+@property --tint {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+
+/* Lit arcade buttons: a white-hot centre where the bulb is, the button's colour
+   showing toward the rim, and a coloured bloom of light around it. */
+header nav a {
+  --tint: 35%;
+  display: inline-block;
+  position: relative;
+  color: #20242c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  background:
+    /* glossy highlight on top of the dome */
+    radial-gradient(ellipse 75% 45% at 50% 12%, rgba(255, 255, 255, 0.95), transparent 70%),
+    /* the lit plastic: white in the middle, coloured toward the edge */
+    radial-gradient(ellipse 85% 120% at 50% 55%,
+      color-mix(in srgb, var(--btn) calc(var(--tint) * 0.25), #fff) 0%,
+      color-mix(in srgb, var(--btn) calc(var(--tint) * 0.6), #fff) 60%,
+      color-mix(in srgb, var(--btn) calc(var(--tint) * 1.4), #fff) 100%);
+  box-shadow:
+    0 0 0 3px #0b0d10,                                                         /* black bezel */
+    0 0 0 4px #4a515e,                                                         /* chrome edge */
+    0 4px 0 4px #050608,                                                       /* base */
+    inset 0 0 6px color-mix(in srgb, var(--btn) var(--tint), transparent),     /* colour at the rim */
+    0 0 16px 3px color-mix(in srgb, var(--btn) var(--tint), transparent);   /* bloom */
+  transition: --tint 0.4s, transform 0.05s;
+}
+
+header nav a:hover,
+header nav a.current {
+  --tint: 60%;
+  text-decoration: none;
+}
+
+header nav a:active {
+  --tint: 70%;
+  transform: translateY(3px);
+}
+
+/* Scroll-progress LED strip (dots are added by leds.js) */
+.led-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  max-width: 1000px;
+  margin: 16px auto 0;
+  padding: 4px 6px;
+  background: #0b0d10;
+  border-radius: 6px;
+}
+
+/* Each LED: white-hot centre, coloured edge (--led, set by leds.js) and a soft halo. */
+@property --led {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f2f4f7;
+}
+
+@property --halo {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(255, 255, 255, 0.4);
+}
+
+.led-strip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 50% 45%, #fff 0 35%, var(--led) 100%);
+  box-shadow: 0 0 6px 1px var(--halo);
+  transition: --led 0.4s, --halo 0.4s, box-shadow 0.4s;
+}
+
+/* Sections: dashboard "cards" */
+/* Sections: brushed steel plates screwed onto the paper, the same as the title.
+   Colours are re-set inside each plate so text, tables and pills read on light metal. */
+section {
+  --text: #23272e;
+  --dim: #545a64;
+  --accent: #b8262f;
+  --line: rgba(0, 0, 0, 0.18);
+  --panel2: rgba(0, 0, 0, 0.07);
+  --good: #1c7a43;
+  --warn: #8a5d00;
+  --blue: #2559b8;
+  color: var(--text);
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 2.2rem 2.4rem;
+  border-radius: 8px;
+  background:
+    /* four screws */
+    radial-gradient(circle 5px at 16px 16px, #f1f3f6 0 1px, #9ba1aa 3px, #4b5059 4.5px, transparent 5px),
+    radial-gradient(circle 5px at calc(100% - 16px) 16px, #f1f3f6 0 1px, #9ba1aa 3px, #4b5059 4.5px, transparent 5px),
+    radial-gradient(circle 5px at 16px calc(100% - 16px), #f1f3f6 0 1px, #9ba1aa 3px, #4b5059 4.5px, transparent 5px),
+    radial-gradient(circle 5px at calc(100% - 16px) calc(100% - 16px), #f1f3f6 0 1px, #9ba1aa 3px, #4b5059 4.5px, transparent 5px),
+    var(--steel-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),   /* bevel: light top edge */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),        /* bevel: dark bottom edge */
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 0 0 1px #0b0d10,                         /* where it meets the paper */
+    0 6px 16px rgba(0, 0, 0, 0.3);             /* shadow on the paper */
+  scroll-margin-top: 110px;
+}
+
+/* Headings and labels stamped into the steel, like the title lettering */
+section h2,
+section h3 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+section h2 {
+  color: #3d424b;
+}
+
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+/* Small uppercase grey labels, like the dashboard's zone headings */
+section h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+section h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+p {
+  margin-bottom: 0.6rem;
+}
+
+blockquote {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem;
+}
+
+ul, ol {
+  padding-left: 1.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  display: none;   /* cards already separate the sections */
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.image-container img {
+  max-width: 300px;
+  margin: 10px;
+  transition: transform 0.2s;
+}
+
+/* Images sit in a flat grey bezel: an even frame, a thin black surround
+   around the picture, and a faint outline and shadow on the panel. */
+section img {
+  display: block;
+  padding: 4px;                     /* black surround around the picture */
+  background: #0d0d0d;
+  border: 10px solid #c4c8ce;       /* flat, even grey frame */
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #8a8f98,              /* thin outer edge */
+    0 2px 6px rgba(0, 0, 0, 0.18);  /* soft shadow on the panel */
+}
+
+.image-container img:hover {
+  transform: scale(1.03);
+}
+
+/* Tables: dark panels, monospace numbers */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+table th,
+table td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+table th {
+  background: var(--panel2);
+  color: var(--dim);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Unit Cost, Units, Cost columns */
+table td:nth-child(n+5) {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+table tbody tr:hover {
+  background: var(--panel2);
+}
+
+/* Video (kept from the class template) */
+.video-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.video-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin: 20px auto;
+  border-radius: 8px;
+}
+
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.key-notes {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--panel2);
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+}
+
+/* Status pills (BOM Source column) */
+.pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.pill a {
+  color: inherit;
+}
+
+.pill.buy     { color: var(--good); border-color: var(--good); }
+.pill.salvage { color: var(--warn); border-color: var(--warn); }
+.pill.free    { color: var(--blue); border-color: var(--blue); }
+.pill.owned   { color: var(--dim);  border-color: var(--dim); }
+
+/* Motion: cards rise in when the page loads */
+section {
+  animation: rise 0.5s ease-out both;
+}
+
+section:nth-of-type(2) { animation-delay: 0.08s; }
+section:nth-of-type(3) { animation-delay: 0.16s; }
+section:nth-of-type(n+4) { animation-delay: 0.24s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Respect the "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Figures: image with a caption underneath */
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--dim);
+}
+
+/* Small grey note under a diagram */
+.diagram-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-style: normal;
+}
