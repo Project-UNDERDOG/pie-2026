@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Street | PIE Fall 2026</title>
+  <meta name="description" content="A four-wheeled car with two rotating propellers that vector thrust, allowing the car to stick to and drive on steep or vertical surfaces. PIE Fall 2026, Olin College.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<header class="site-head over-hero" id="site-head"></header>
+
+<div class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="eyebrow">PIE Fall 2026 · Olin College of Engineering</p>
+    <h1>Wall<br><em>Street</em></h1>
+    <p class="tagline">A four-wheeled car with two rotating propellers that vector thrust, allowing the car to stick to and drive on steep or vertical surfaces.</p>
+    <div class="btns">
+      <a class="btn primary" href="#unfold">Take it apart</a>
+      <a class="btn" href="project.html">Project overview</a>
+    </div>
+    <p class="team-line">Rishika Bajaj · Aditi Lagisetty · Trevor McDonald · Prem Sethumadhavan · Pia Swarup</p>
+  </div>
+  <a class="scroll-cue" href="#unfold">Scroll</a>
+</div>
+
+<main>
+
+<section id="unfold" aria-label="Interactive 3D teardown of Wall Street">
+  <div class="unfold-stage">
+    <canvas id="unfold-canvas" aria-label="3D model of the Wall Street car"></canvas>
+    <div class="unfold-title"><span class="eyebrow">Scroll to take it apart</span></div>
+    <div class="unfold-loading">Loading model…</div>
+
+    <div class="step-cards" aria-live="polite">
+      <article class="step" data-group="all" data-cam="35 22 3.0" data-explode="0">
+        <span class="kicker">00 · Wall Street</span>
+        <h2>Introduction</h2>
+        <p>This full assembly of the car, as you scroll you can view different parts!</p>
+      </article>
+      <article class="step" data-group="props ducts" data-cam="-25 50 3.4" data-explode="0.15">
+        <span class="kicker">01 · Propellers</span>
+        <h2>Reverse Thrust Propellers</h2>
+        <p>Two 10.5 × 5-inch, three-blade propellers, one rotating clockwise and the other counterclockwise, so their torques cancel and the car does not spin on the wall. Each propeller is housed in a 3D-printed structure and bolted directly onto the drone motor.</p>
+        <div class="spec"><span>10.5 × 5 in</span><span>3-blade</span><span>CW + CCW</span></div>
+      </article>
+      <article class="step" data-group="motors" data-cam="20 30 2.5" data-explode="0.25">
+        <span class="kicker">02 · Motors</span>
+        <h2>T-Motor V3115 900KV</h2>
+        <p>Along with the propellers, we have two low-KV drone motors powered by a 6S LiPo battery. We ran numerous thrust tests with motors ranging from 650 KV to 1400 KV and found that lower-KV motors performed better with our larger propellers. We chose these motors because they were recommended for our propeller size and had published test data that we could reference.</p>
+        <div class="spec"><span>900 KV</span><span>6S LiPo</span></div>
+      </article>
+      <article class="step" data-group="gimbal ducts" data-cam="82 20 3.2" data-explode="0.3">
+        <span class="kicker">03 · Thrust vectoring</span>
+        <h2>Single-Axis Gimbals</h2>
+        <p>Each propeller sits in a ring that is rotated about a single axis using a servo. Originally, we designed a gimbal with two axes of rotation but decided to simplify the design to a single axis to reduce weight and mechanical complexity. Tilting the propellers allows the thrust to both press the car into the wall and push it along the wall. At the optimal tilt angle of approximately 51°, the car requires 38% less thrust compared to pushing directly into the wall.</p>
+        <div class="spec"><span>1 axis per prop</span><span>≈ 51° optimal tilt</span></div>
+      </article>
+      <article class="step" data-group="chassis" data-cam="20 58 4.6" data-explode="0.4">
+        <span class="kicker">04 · Chassis</span>
+        <h2>Frame</h2>
+        <p>A 14.23 × 22.4-inch frame holds all the components. The two propellers are positioned 14 inches apart along the centerline of the car. <span class="todo">this sentence was red in our doc: confirm the 14 in spacing</span> The 3D-printed parts use brass heat-set inserts, allowing us to easily disassemble and replace parts without stripping the threads.</p>
+        <div class="spec"><span>14.23 × 22.4 in</span><span>M3 heat-set inserts</span></div>
+      </article>
+      <article class="step" data-group="wheels" data-cam="120 22 3.8" data-explode="0.7">
+        <span class="kicker">05 · Wheels</span>
+        <h2>Wheels</h2>
+        <p>Each wheel has a 7.9-inch outer diameter. This diameter ensures that when the robot flips onto the wall, there is just a little bit of distance between the gimbal and floor to prevent it from scraping against the ground. The front wheels have the ability to steer using a four bar parallel linkage and servos. 28mm OD bearings allow the wheels to roll frictionless.</p>
+        <div class="spec"><span>7.9 in OD</span><span>Four-bar steering</span></div>
+      </article>
+      <article class="step" data-group="all" data-cam="25 34 5.6" data-explode="1">
+        <span class="kicker">06 · Exploded</span>
+        <h2>Exploded view</h2>
+        <p><a href="mechanical.html">Mechanical design →</a></p>
+      </article>
+      <article class="step" data-group="all" data-cam="215 24 3.0" data-explode="0" data-free="true">
+        <span class="kicker">07 · Explore</span>
+        <h2>Explore</h2>
+        <p>Drag to rotate the model.</p>
+      </article>
+    </div>
+    <div class="step-dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="next-band">
+  <div class="wrap">
+    <span class="sec-num">Go deeper</span>
+        <div class="link-cards" style="margin-top: 24px;">
+      <a href="project.html"><span class="n">01</span><b>The Project</b><span class="go">Overview →</span></a>
+      <a href="design.html"><span class="n">02</span><b>Design Process</b><span class="go">Process →</span></a>
+      <a href="mechanical.html"><span class="n">03</span><b>Mechanical</b><span class="go">Mechanical →</span></a>
+      <a href="electrical.html"><span class="n">04</span><b>Electrical</b><span class="go">Electrical →</span></a>
+      <a href="software.html"><span class="n">05</span><b>Software</b><span class="go">Software →</span></a>
+      <a href="budget.html"><span class="n">06</span><b>Budget</b><span class="go">Budget →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" id="site-foot"></footer>
+
+<script src="js/nav.js"></script>
+<script src="js/hero.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/unfold.js"></script>
+</body>
+</html>
