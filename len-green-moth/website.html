@@ -87,23 +87,27 @@ nav a{font-size:1.15rem}
     <h2>About the project</h2>
     <p>Describe your goal, why you chose a butterfly, and what it can do.</p>
     <div class="ph">Photo or video of the finished butterfly</div>
-    <h2 style="margin-top:56px">Meet the team</h2>
+    <h2 style="margin-top:56px">Meet the team (tap to flip cards)</h2>
     <div class="team">
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Name</h3>Role (tap to flip)</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Name</h3>Role (tap to flip)</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Name</h3>Role (tap to flip)</span><span class="face back">A fun fact and what you worked on</span></span></button>
-      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Name</h3>Role (tap to flip)</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Nuha</h3>Electrical</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Eric</h3>Mech & Software Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Zion</h3>Mech & Electrical Integration</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Becca</h3>Mechanical</span><span class="face back">A fun fact and what you worked on</span></span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="inner"><span class="face"><span class="ph">Photo</span><h3>Florence</h3>Software</span><span class="face back">A fun fact and what you worked on</span></span></button>
     </div>
   </div>
 </section>
 
 <section class="page" id="design"><div class="wrap">
   <h2>Design</h2>
-  <h3>Mechanical</h3><p>Wing shape and materials, flapping linkage, gearbox, and body.</p>
-  <div class="ph">CAD render or linkage diagram</div>
-  <h3>Electrical</h3><p>Motor or servos, receiver, battery, and wiring.</p>
-  <div class="ph">Circuit diagram</div>
+  <h3>System Architecture</h3> 
+  <img src="media/System_diagram.png" alt="System Diagram" style="max-width:400px">
+  <h3>Electrical</h3><p>The voltage required by each component.</p>
+  <img src="media/Electrical_diagram.png" alt="Electrical Diagram" style="max-width:400px">
+  <h3>Schematic</h3><p>Servos, MCU, battery, and wiring.</p>
+  <img src="media/Schematic.png" alt="Electrical Schematic (update it)" style="max-width:800px">
   <h3>Software and control</h3><p>How the transmitter inputs control flapping and steering.</p>
+  <img src="media/Software_diagram.png" alt="Software diagram" style="max-width:700px">
 </div></section>
 
 <section class="page" id="process"><div class="wrap">
@@ -119,14 +123,25 @@ nav a{font-size:1.15rem}
 <section class="page" id="budget"><div class="wrap">
   <h2>Budget</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Part</th><th>Source</th><th>Quantity</th><th>Cost</th></tr></thead>
+    <thead><tr><th>Component Name</th><th>Unit Cost</th><th>Quantity</th><th>Description</th><th>Weight(g)</th><th>Order Link</th><th>Datasheet link</th></tr></thead>
     <tbody>
-      <tr><td>Motor</td><td>Vendor</td><td>1</td><td>$0.00</td></tr>
-      <tr><td>Battery</td><td>Vendor</td><td>1</td><td>$0.00</td></tr>
-      <tr><td>Receiver</td><td>Vendor</td><td>1</td><td>$0.00</td></tr>
-      <tr><td>Wing materials</td><td>Vendor</td><td>1</td><td>$0.00</td></tr>
+      <tr><td>Seeed Studio XIAO nRF52840 Sense (XIAO BLE Sense)</td><td>$15.90</td><td>1</td><td>Tiny microcontroller with Bluetooth and built-in charging/monitoring</td><td>2</td><td><a href="https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html">Seeed Store</a></td><td><a href="https://files.seeedstudio.com/Bazaar/product_pdf/102010469.pdf">PDF</a></td></tr>
+      <tr><td>Seeed Studio XIAO nRF52840 (XIAO BLE)</td><td>$26.99</td><td>1(=3ct)</td><td>Tiny microcontroller with Bluetooth and built-in charging</td><td>2</td><td><a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF52840-3PCS-p-5921.html">Seeed Store</a></td><td><a href="https://files.seeedstudio.com/Bazaar/product_pdf/102010469.pdf">PDF</a></td></tr>
+      <tr><td>SDS1601 Servo</td><td>$66.96</td><td>4</td><td>7.4-8.4V Servo</td><td>32</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>See Amazon listing</td></tr>
+      <tr><td>Carbon Fiber Rods 1mmx400mm</td><td>$23.67</td><td>3 (=30ct)</td><td>Thin carbon fiber rods for internal wing support</td><td>9.979</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Carbon Fiber Rods 1.5mmx400mm</td><td>35.56</td><td>4 (=40ct)</td><td>Thicker carbon fiber rods for external wing frame</td><td>19.95</td><td><a href="https://www.amazon.com/dp/B0DGF27SK2?lv=shuf&crid=F0UYUA54WHXQ&keywords=carbon%2Bfiber%2Brods&sprefix=carbon%2Bfiber%2Brods%2Caps%2C166&dib_tag=se&dib=eyJ2IjoiMSJ9.v_39xJ0CVhChkb0r1QtpcMoIty5831zL_UHG1Vh2TuOS5GkwAx-4YAVBuFMAlJfZG_RUzIsAYVeb1-L4A-EgjkbzQDI260AHBS3ooU5SDrkLTkI6oVdUDdlWa1Kgc4xYOu7JtqwXEg7ytC7y63MofIqveBfducMMS_5ifRn4W0Rj1ef5iH64-n3a4MWeGjsshxJ5--nkDu2dfbkD_yO6k8aHyWd1-iRkjRHSG68c_Q0.HnGlQKtdT5Ye6UCfwcVYEQbgQF8DpHxeJldQcqwUTMo&qid=1792766780&sr=8-3&channelId=500&plpRedirect=mhFallback&th=1">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>5V buck converter</td><td>$9.23</td><td>1 (=5ct)</td><td>Breakout board for a buck converter with 98% efficiency</td><td>2.39</td><td><a href="https://www.amazon.com/dp/B0F1WB3LJ5?lv=shuf&linkCode=sl2&ascsubtag=srctok-6a8b630f39668be7&btn_type=ss&linkId=41349ca360514d8c46ca5429d2f7f67e&th=1&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6a8b630f39668be7&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td><a href="https://www.example.com">Visit Example</a></td></tr>
+      <tr><td>Reciever chip & antenna</td><td>$25.47</td><td>1</td><td>EP1 RX Nano Long Range Receiver</td><td>9</td><td><a href="https://a.co/d/0ceJogPh">Amazon</a></td><td><a href="https://www.happymodel.cn/index.php/2021/04/10/happymodel-2-4g-expresslrs-elrs-nano-series-receiver-module-pp-rx-ep1-rx-ep2-rx/">Happy Model</a></a></td></tr>
+      <tr><td>Superglue</td><td>$5.95</td><td>1</td><td>3</td><td>glue for wings</td><td><a href="https://www.amazon.com/dp/B0DYJPW9GK?lv=shuf&linkCode=sl2&crid=37B90K4CBMB3W&keywords=superglue%2Bca&sprefix=superglue%2Bc%2Caps%2C182&gaOptInStatus=true&language=en_US&qid=1791914755&ascsubtag=srctok-6b01d385a9f0d53c&btn_type=ss&linkId=a41a8a595b9025dc77ad849f9625a517&th=1&dib_tag=se&tag=maximaginatio-20&dib=eyJ2IjoiMSJ9.P18vSyYLHVY-kX9Wxv-efNdEjtCxcXHGStzoUJvWTKBJ-7DklaBF_zBOelT72lmBlXTp4w4EC9j70yO-kTTqdE2VfO8qjroCdz91CQ74hFXC68eWhALKrKyTnKSF4wjH-T5W9irm1lHqzhv-5mYEWLhZrO1nCOWygUcmvDO9PpYtcwG0CS1mKtU8Qa6WWOeCO2exaFBEeinAsOo8kHZqkYxLn-IZVA_Z3JkPD2IL2bk.VqPeTtvJnqYK9sDoTmwVKV4xcrdDp2bjMQJNMMXBu_s&sr=8-3&btn_ref=srctok-6b01d385a9f0d53c&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Load cell 5kg</td><td>$3.95</td><td>1</td><td>N/A</td><td>For lift test stand</td><td><a href="https://www.adafruit.com/product/4541">Adafruit</a></td><td>Datasheet</td></tr>
+      <tr><td>ADC converter</td><td>$5.95</td><td>1</td><td>N/A</td><td>For lift test stand</td><td><a href="https://www.adafruit.com/product/4538">Adafruit</a></td><td>Datasheet</td></tr>
+      <tr><td>LiPo Balance Charger</td><td>$15.93</td><td>1</td><td>N/A</td><td>For charging battery pack</td><td><a href="https://www.amazon.com/dp/B0H4LC2J37?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>3 Pin JST Connector</td><td>$8.17</td><td>1(=10ct)</td><td>N/A</td><td>Connector for charging batteries</td><td><a href="https://www.amazon.com/dp/B0DLMS2CCB?ref_=ppx_hzod_title_dt_b_fed_asin_title_0_0">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>Battery</td><td>$71.97</td><td>3(=15ct)</td><td>11</td><td>3.7V 220mAh 45C 1S LiPo Battery Pack</td><td><a href="https://www.amazon.com/dp/B078PBT18D?lv=shuf&linkCode=sl2&ascsubtag=srctok-6f4c5e5d6e504bbe&btn_type=ss&linkId=1b1f9dc9c0de916bc13ba572bc77bf1d&gaOptInStatus=true&language=en_US&tag=maximaginatio-20&btn_ref=srctok-6f4c5e5d6e504bbe&channelId=1&ref_=as_li_ss_tl&plpRedirect=mhFallback">Amazon</a></td><td>N/A</td></tr>
+      <tr><td>PTK 7462 Servo</td><td>$31.54</td><td>2</td><td>13</td><td>Weaker Substitute 7.4-8.4V Servo</td><td><a href="https://www.amazon.com/dp/B0FT2FY79Z?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>See Amazon listing</td></tr>
+      <tr><td>PTK 7465 Servo</td><td>$35.54</td><td>2</td><td>13</td><td>Substitute 7.4-8.4V Servo</td><td><a href="https://www.amazon.com/dp/B0FT29WKM8?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1">Amazon</a></td><td>See Amazon Listing</td></tr>
     </tbody>
-    <tfoot><tr><td colspan="3">Total</td><td>$0.00</td></tr></tfoot>
+    <tfoot><tr><td colspan="6">Total</td><td>$0.00</td></tr></tfoot>
   </table></div>
 </div></section>
 
