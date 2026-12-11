@@ -3,6 +3,11 @@ This folder is a template that the teaching team has in place for every Team so 
 
 Moving forward, we understand that this page will be replaced as teams put their team project websites in each of their folders. Because of version history, we'll always be able to see your initial BOM submission.
 
+### Electrical System Architecture Diagram
+![electrical system archiecture digram](<./Software Diagram.svg>)
+
+### Software System Architecture Diagram
+![Software System Architecture Diagram](./underdog-electrical-schem-v1.excalidraw.png)
 
 ### Updated Bill of Materials
 
