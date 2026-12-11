@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Street | Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="team">
+
+<header class="site-head" id="site-head"></header>
+
+<div class="page-title">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Team</div>
+    <h1>Meet the Team</h1>
+    <p class="lede">5 Olin College sophomores in Principles of Integrated Engineering (PIE), Fall 2026</p>
+  </div>
+</div>
+
+<main>
+
+<section id="team">
+  <div class="wrap">
+    <figure class="media" data-ph="Team photo: save as media/team.jpg" style="margin-bottom: 32px;">
+      <img src="media/team.jpg" alt="The Wall Street team with the car" onerror="this.parentElement.classList.add('missing')">
+    </figure>
+    <div class="team">
+      <div class="card person"><div class="avatar"><img src="media/team/pia.jpg" alt="Pia Swarup"></div><b>Pia Swarup</b><span class="role">Project manager</span><p>Redesigned chassis to use aluminum extrusions and 3D printed parts, designed gimbals, specced motors and props, thrust calculations and controls.</p></div>
+      <div class="card person"><div class="avatar"><img src="media/team/rishika.jpg" alt="Rishika Bajaj"></div><b>Rishika Bajaj</b><span class="role">Mechanical Design Lead</span><p>Thrust Tests, Gimbal v3, Chassis Extension &amp; Lightening, Battery &amp; IMU mounting brackets, Wheel &amp; Mounting Lightening, Assembly &amp; Wiring</p></div>
+      <div class="card person"><div class="avatar"><img src="media/team/aditi.jpg" alt="Aditi Lagisetty"></div><b>Aditi Lagisetty</b><span class="role">Electrical Lead</span><p>Controller for car, Pi bridge, wiring schematic and harness in KiCad, soldering, controls, and testing.</p></div>
+      <div class="card person"><div class="avatar"><img src="media/team/trevor.jpg" alt="Trevor McDonald"></div><b>Trevor McDonald</b><span class="role">Steering and Assembly Lead</span><p>Designing wheel mounts and steering, thrust test to calibrate controls</p></div>
+      <div class="card person"><div class="avatar"><img src="media/team/prem.jpg" alt="Prem Sethumadhavan"></div><b>Prem Sethumadhavan</b><span class="role">Software and Controls Lead</span><p>Subassembly integration, dynamics and controls derivation</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="goals" class="tint">
+  <div class="wrap">
+    <span class="sec-num">Learning goals</span>
+    <h2>Team Goals</h2>
+    <p class="prose">Our first draft of our learning goals was put into this chart, as the semester continued they had small changes and tweaks as shown to become our final goals.</p>
+    <div class="grid-2" style="margin-top: 20px; align-items: start;">
+      <figure class="media">
+        <img src="media/learning-goals.png" alt="Learning goals">
+        <figcaption>Learning goals</figcaption>
+      </figure>
+      <ul class="clean">
+        <li><b>Pia:</b> My main learning goals were to gain more experience with FEA, hand calculations, and ROS2. I was also interested in working on a novel project that would allow me to explore forward and inverse kinematics, Kalman filters, sensor fusion, PID/LQR control, and BLDC motors. If time allowed, I also wanted to explore reinforcement learning, SLAM, and path planning.</li>
+        <li><b>Rishika:</b> My main learning goal was to work on a complex mechanical design with multiple degrees of freedom (3–4+). I also wanted to gain more experience integrating mechanical and electrical systems, as well as using FEA to inform my design decisions.</li>
+        <li><b>Aditi:</b> My main learning goals were to gain experience with PCB design, system integration, and reinforcement learning. I was also interested in exploring SLAM, different algorithms, and balancing and correction systems. If time allowed, I wanted to work with A*, Ubuntu, path planning, and RViz.</li>
+        <li><b>Trevor:</b> I wanted to focus on creating a well-thought-out design with an emphasis on design for assembly. I was also interested in learning more about reinforcement learning, probability, and PCB design, as I had no prior experience with PCBs. Exploring magnetic levitation would also have been interesting.</li>
+        <li><b>Prem:</b> My main learning goal was to gain more experience in the field of controls. I was also interested in exploring imitation learning and reinforcement learning, and potentially working with sim2real if we had the opportunity.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="reflections">
+  <div class="wrap">
+    <span class="sec-num">Reflections</span>
+    <h2>Reflections</h2>
+    <div class="prose" style="margin-top: 16px;">
+      <h3 style="margin-top: 0;">Main Team Reflection</h3>
+      <p>Overall, each person on the team achieved their learning goals throughout the 6 weeks of PIE. Despite challenges with the motors, ESCs, and batteries, we worked together to create Wall Street with each person helping with numerous facets of mechanical, electrical, and software work.</p>
+      <p>One of the main challenges we had was 9 days before the final, two of the motor leads for our drone motors touched. This caused the motor to heat up and smoke. After analyzing both the motors and the ESCs we determined that the ESCs shorted or no longer worked likely because they were wired in series and shared a common ground. We quickly ordered new ESCs and motors, but overall learned that we needed more safety procedures in place so we don't run into another issue like this. <span class="todo">finish this sentence from our doc: "And that we should have a longer…"</span></p>
+      <ul class="clean">
+        <li><b>Pia:</b> <span class="todo">reflection</span></li>
+        <li><b>Rishika:</b> <span class="todo">reflection</span></li>
+        <li><b>Aditi:</b> <span class="todo">reflection</span></li>
+        <li><b>Trevor:</b> <span class="todo">reflection</span></li>
+        <li><b>Prem:</b> <span class="todo">reflection</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="resources" class="tint">
+  <div class="wrap">
+    <span class="sec-num">Resources</span>
+    <h2>Resources</h2>
+    <div class="link-cards" style="margin-top: 24px;">
+      <a href="https://github.com/aditilagisetty/PIE-wall-street"><span class="n">Code</span><b>GitHub repository</b><span class="go">Open on GitHub ↗</span></a>
+      <a href="https://cad.onshape.com/documents/d01300b0be400caf5ba0e453/w/da5e24c2c47a5487e094c22f/e/36a114b08eb672235acaaba4"><span class="n">CAD</span><b>Onshape document</b><span class="go">Open in Onshape ↗</span></a>
+      <a href="media/wallstreet_wiring.pdf"><span class="n">Electrical</span><b>Wiring schematic</b><span class="go">Open PDF ↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" id="site-foot"></footer>
+<script src="js/nav.js"></script>
+</body>
+</html>

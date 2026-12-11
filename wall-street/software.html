@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Street | Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="software">
+
+<header class="site-head" id="site-head"></header>
+
+<div class="page-title">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Subsystems / Software</div>
+    <h1>Software and Firmware</h1>
+    <div class="btns" style="margin-top: 16px;">
+      <a class="btn primary" href="https://github.com/aditilagisetty/PIE-wall-street">All source code on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section id="overview">
+  <div class="wrap">
+    <span class="sec-num">01 · Overview</span>
+    <h2>Overview</h2>
+    <p class="prose" style="margin-top: 16px;">The software stack of our project orchestrates communication between the various computers used in our system. Inputs and sensor readings travel between all of the computers enabling calculations and user interaction. The first computer in our stack is the user’s computer which, through ssh, connects to the Raspberry Pi, which through UART communicates with a Teensy 4.0 microcontroller. The user uses a locally hosted Python GUI to inform the Raspberry Pi of servo zero positions, desired thrust values, and desired servo angles for the manual controller. Additionally, when performing ground to wall transitions they can choose a mode to automatically set the servo angles for them. The Raspberry Pi, once informed of these values uses UART to communicate with the Teensy 4.0. The Teensy considers the provided values and then accordingly changes the frequencies of its GPIO pins to communicate with the ESCs and Servos. In order to make sure the connection of the Teensy is active, it sends a signal back to the Raspberry Pi.</p>
+    <div class="grid-2" style="grid-template-columns: 3fr 1fr; align-items: start; margin-top: 20px;">
+      <figure class="media">
+        <img src="media/system-diagram-software.png" alt="Software System Diagram">
+        <figcaption>Software System Diagram</figcaption>
+      </figure>
+      <figure class="media"><img src="media/software-legend.png" alt="Legend for the software system diagram"></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pager">
+    <a href="electrical.html">← Electrical design</a>
+    <a href="budget.html">Budget →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" id="site-foot"></footer>
+<script src="js/nav.js"></script>
+</body>
+</html>

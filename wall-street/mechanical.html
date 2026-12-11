@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Street | Mechanical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mechanical">
+
+<header class="site-head" id="site-head"></header>
+
+<div class="page-title">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Subsystems / Mechanical</div>
+    <h1>Mechanical Design</h1>
+    <p class="lede">At the center of the mechanical design lies the mass of the robot. Every part needed to be designed having structural rigidity and lightweighting in mind. Every gram has to be held up by thrust and friction. This page goes over chassis, gimbal, steering, and wheel design and analysis.</p>
+    <nav class="subnav" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#propulsion">Gimbals and props</a><a href="#gimbal">Gimbal</a><a href="#steering">Wheels and steering</a><a href="#housing">Electronics housing</a><a href="#layout">Layout</a><a href="#analysis">Thrust analysis</a><a href="index.html#unfold">3D teardown ↗</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+
+<section id="overview">
+  <div class="wrap">
+    <span class="sec-num">01 · Overview</span>
+    <h2>The whole car</h2>
+    <figure class="media" style="margin-top: 20px;">
+      <img src="media/cad-full.png" alt="Mechanical Diagram with labels">
+      <figcaption>Mechanical Diagram with labels · <a href="https://cad.onshape.com/documents/d01300b0be400caf5ba0e453/w/da5e24c2c47a5487e094c22f/e/36a114b08eb672235acaaba4">Onshape</a> <span class="todo">make the Onshape document public so this link works for everyone</span></figcaption>
+    </figure>
+    <figure class="media" style="margin-top: 20px;">
+      <img src="media/cad-exploded.png" alt="Blown up CAD Model showing assembly and various components">
+      <figcaption>Blown up CAD Model showing assembly and various components</figcaption>
+    </figure>
+    <div class="grid-3" style="margin-top: 24px;">
+      <div class="card"><h4>Frame</h4><p>The frame is an optimized shape for weight saving while remaining rigid, with the final weight only being 276g (10.5% of total weight). We used aluminum extrusions in addition to 3D printed plastic parts to build the 14.23 × 22.4-inch frame. The center of the chassis houses the LiPo battery as well as most of the electronics. Remaining electronics like the ESCs and buck converter are mounted to the aluminum extrusion on the right of the chassis.</p></div>
+      <div class="card"><h4>Fabrication</h4><p>Fabrication of the mechanical components consisted mainly of 3D printing, laser cutting, band sawing, and belt sanding. We used M3 heat-set inserts so parts can easily be taken apart, reprinted and reassembled. For 3D printing, we used PLA and as low infill as possible (5-15%). We tested multiple materials for the chassis, including plywood and MDF, but settled with 3D printed parts and aluminum extrusions for structural integrity and light weighting.</p></div>
+      <div class="card"><h4>Mass</h4><p>The final car’s mass is 2.63kg, with 612 g from the battery alone. The chassis itself only weighs 276 g, and the rest of the mass comes from the electrical components and gimbals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="propulsion" class="tint">
+  <div class="wrap">
+    <span class="sec-num">02 · Propulsion</span>
+    <h2>Gimbals and propellers</h2>
+    <div class="grid-2" style="margin-top: 20px;">
+      <div>
+        <p>On the chassis, we have 2 gimbals, each with a T-Motor V3115 900KV BLDC motor spinning a 10.5 × 5 inch prop. We use one clockwise and one counter-clockwise prop so their reaction torques cancel. The gimbal itself is essentially a printed ring with a cross-beam through the center holding the motor and prop. The ring’s inner diameter is sized to be slightly larger than the prop and allows the prop for rotation within it. Its function is to protect the prop from hitting anything as well as mounting for the inner axis despite it being fixed now.</p>
+      </div>
+      <figure class="media">
+        <img src="media/prop-attachment.png" alt="Propeller attachment">
+        <figcaption>Propeller attachment</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="gimbal">
+  <div class="wrap">
+    <span class="sec-num">03 · Thrust vectoring</span>
+    <h2>Thrust-vectoring gimbal</h2>
+    <p class="lede">We iterated on the gimbal design many times. We have 5 different versions and ended with a single tilt axis design.</p>
+    <div class="grid-2" style="margin-top: 20px;">
+      <div class="card">
+        <h4>v1–v2 · Servo + DC gearmotor</h4>
+        <p>We used a servo to drive the gimbal frame directly, and a DC gearmotor with a magnetic encoder driven by a motor controller and Arduino Nano to turn the inner axis. It worked, but the encoder only measures relative motion, so the inner axis had to start level everytime it got power and it added a significant amount of extra weight and complexity that we realized wasn’t worth the minimal benefits. The only benefit of the inner axis would be to be able to drive sideways on walls.</p>
+      </div>
+      <div class="card">
+        <h4>v3 · Smaller and cleaner</h4>
+        <p>In version 3, we focussed on lightweighting, streamlining the gimbal design and making the mounting a lot simpler and lighter.</p>
+      </div>
+      <div class="card">
+        <h4>v4 · All servos, two axes</h4>
+        <p>In v4, we redesigned the gimbal from scratch to make it 1 piece, since 3D printing the gimbal in 1 piece improves its structural rigidity significantly.</p>
+      </div>
+      <div class="card">
+        <h4>v4.1 · Prop clearance</h4>
+        <p>When we mounted the props to our v4 gimbal, we realized that the blade tips interfered with the gimbal when it was tilting along the second axis. To resolve this, we lowered the motors and propellers such that rotating the inner axis doesn’t cause any interference.</p>
+      </div>
+      <div class="card accent">
+        <h4>Final · One axis</h4>
+        <p>The final gimbal only has 1 axis or rotation. We decided to remove the inner axis since the DC motor controlling it didn’t have enough stall torque which allowed the inner axis to rotate while the props were activated. We also realized that the benefits of the inner axis, which is mainly to allow the robot to drive on the wall sideways, do not outweigh the extra effort needed to implement it.</p>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top: 20px;">
+      <figure class="media"><img src="media/gimbal-v1.png" alt="v1 Gimbal, Square with 2 axes"><figcaption>v1 Gimbal, Square with 2 axes</figcaption></figure>
+      <figure class="media"><img src="media/gimbal-v2.png" alt="v2 Gimbal, Circular with 1 axes"><figcaption>v2 Gimbal, Circular with 1 axes</figcaption></figure>
+      <figure class="media"><img src="media/gimbal-v4.png" alt="Gimbal v4"><figcaption>Gimbal v4</figcaption></figure>
+      <figure class="media"><img src="media/gimbal-v5.png" alt="Gimbal v5 (final)"><figcaption>Gimbal v5 (final)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="steering" class="tint">
+  <div class="wrap">
+    <span class="sec-num">04 · Wheels and steering</span>
+    <h2>Wheels</h2>
+
+    <div class="grid-2" style="margin-top: 20px; align-items: center;">
+      <div>
+        <h4>v1 · Initial Wheel Mounts</h4>
+        <p>The goal of the first wheel mounts were to get wheels on the chassis that allowed us to test the robot moving along the floor and a 45 degree plane. The pins were only pressure fitted with no method of securing the wheel pin on the other side. These were also very weak and were prone to snapping.</p>
+        <h4>v2 · Securing and Lightweighting</h4>
+        <p>To improve the mount of the wheels we used 28mm bore bearings which allowed us to screw two bolts through them. This made the wheel more secure. We still used the same wheel design though which was still very weak. Using only one bearing instead of two meant that the wheels had some bend. There was also not a cantilever which meant we had a weak point when the mount turned into the pin.</p>
+      </div>
+      <figure class="media" style="max-width: 300px; justify-self: center;">
+        <img src="media/wheel-v1.png" alt="Wheel v1">
+        <figcaption>Wheel v1</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px; align-items: center;">
+      <div>
+        <h4>v3 · Improving Wheel Structure</h4>
+        <p>For v3, we took a different approach and focused on making sure the wheels were completely sturdy. We increased the thickness of the outer rim of the wheels to 0.5in, and made the spokes 0.4in thick. To remove the stress point between the 90 degree angle between the wheel pin and the mount, we swept an arc to increase the thickness of the mount.</p>
+      </div>
+      <figure class="media" style="max-width: 380px; justify-self: center;">
+        <img src="media/wheel-v3.png" alt="Wheel v3 with Better Structure">
+        <figcaption>Wheel v3 with Better Structure</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px; align-items: center;">
+      <div>
+        <h4>v4 · Refining Lightweight</h4>
+        <p>V3 worked for structure, but our last goal was to cut 50g of weight off of each wheel. To do this, we cut out large portions of the mount, and changed the swept arc to a chamfer. The weight of the mount itself dropped from 26g to 21g. We also lightweight the wheels. We kept the five spokes but we thinned out parts of the wheel. All of our wheels use an adaptive cubic 5% infill and they weigh 44g each. This is down from 59g for the previous iteration. We also made the Outer diameter of the wheels 7.9in. This was to prevent the gimbal from hitting the ground when our robot is flipping onto the wall.</p>
+      </div>
+      <div class="fig-row" style="margin: 0;">
+        <figure class="media">
+          <img src="media/wheel-v4.png" alt="Final Wheel without Steering">
+          <figcaption>Final Wheel without Steering</figcaption>
+        </figure>
+        <figure class="media">
+          <img src="media/wheel-back-exploded.png" alt="Back Wheel Exploded">
+          <figcaption>Back Wheel Exploded</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px; align-items: center;">
+      <div>
+        <h4>v5 · Steering of Front Wheels</h4>
+        <p>We had been working on front wheel steering in parallel with improving our wheel mounts, but due to our testing methodology, we didn’t add steering to the robot itself until it was able to flip onto the wall. Each of the front wheels turn on a steering knuckle that pivots on a kingpin. The servo drives the wheels through a parallelogram four bar linkage. The pushrod and the wheel design remain the same. Due to the constraints of the chassis, the front wheels can only turn together at a max of 35 degrees in either direction. The steering mechanism weighs 51g including the servo. This compares to the basic wheel mount that weights 60g. Albeit, some of the structural integrity is sacrificed, but not by a significant amount.</p>
+      </div>
+      <figure class="media" style="max-width: 380px; justify-self: center;">
+        <img src="media/wheel-steering-exploded.png" alt="Steering Exploded Model">
+        <figcaption>Steering Exploded Model</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px; align-items: start; max-width: 760px;">
+      <figure class="media"><img src="media/steering-v1.png" alt="Steering v1"><figcaption>Steering v1</figcaption></figure>
+      <figure class="media"><img src="media/steering-final.png" alt="Steering v2"><figcaption>Steering v2</figcaption></figure>
+    </div>
+    <p style="margin-top: 12px;">This shows some of the iteration that happened for the steering along with the wheel mounts themselves. The basic design of the steering stayed the same. It changed for stability reasons along with space allocation.</p>
+  </div>
+</section>
+
+<section id="housing">
+  <div class="wrap">
+    <span class="sec-num">05 · Electronics housing</span>
+    <h2>Electronics Housing</h2>
+    <p>We had two brackets on the chassis to secure the IMU and the battery which were both centered on the chassis. The IMU needed to be centered to read accurate data while the battery was centred to balance weight. Both brackets mount together using 4 bolts and the battery is held in with two pieces of velcro.</p>
+    <div class="fig-row" style="max-width: 760px;">
+      <figure class="media"><img src="media/battery-mount.png" alt="Battery Mount"><figcaption>Battery Mount</figcaption></figure>
+      <figure class="media"><img src="media/imu-mount.png" alt="IMU Mount"><figcaption>IMU Mount</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="layout" class="tint">
+  <div class="wrap">
+    <span class="sec-num">06 · Layout</span>
+    <h2>Electronics layout on the chassis</h2>
+    <figure class="media narrow" style="margin-top: 20px; max-width: 420px;">
+      <img src="media/electronics-placement.png" alt="Drawing made in draw.io shows the layout and positions of the electrical components on the chassis.">
+      <figcaption>Drawing made in draw.io shows the layout and positions of the electrical components on the chassis.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <span class="sec-num">07 · Analysis</span>
+    <h2>How much thrust does it take?</h2>
+    <p class="lede">The key balance for our robot to be able to drive on the wall is the force balance between the friction from the thrust and the robot’s weight.</p>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap pager">
+    <a href="design.html">← Design process</a>
+    <a href="electrical.html">Electrical design →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" id="site-foot"></footer>
+<script src="js/nav.js"></script>
+</body>
+</html>
